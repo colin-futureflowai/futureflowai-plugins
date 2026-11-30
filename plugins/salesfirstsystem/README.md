@@ -1,8 +1,10 @@
+> **Deprecated.** This plugin (salesfirstsystem) has moved: run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then run /plugin uninstall salesfirstsystem@gimc (remove only the old salesfirstsystem@gimc, never the new plugin).
+
 # Salesfirstsystem
 
 Salesfirstsystem is a plugin that brings 54 content skills (hooks, reels, carousels, captions, research and more) and
 Salesfirstsystem's own skills together with a connection to your Salesfirstsystem workspace. When you ask for it, a skill puts its
-result as a card on your Salesfirstsystem canvas, so the whole content process stays in one place. Version 1.22.0.
+result as a card on your Salesfirstsystem canvas, so the whole content process stays in one place. Version 1.23.0.
 
 ## Skills at a glance
 

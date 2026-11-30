@@ -1,7 +1,7 @@
 {
   "name": "salesfirstsystem",
-  "version": "1.22.0",
-  "description": "Content skills that put their result on the Salesfirstsystem canvas",
+  "version": "1.23.0",
+  "description": "Deprecated: this plugin has moved. Run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then /plugin uninstall salesfirstsystem@gimc (the old one only).",
   "author": {
     "name": "Salesfirstsystem"
   },
