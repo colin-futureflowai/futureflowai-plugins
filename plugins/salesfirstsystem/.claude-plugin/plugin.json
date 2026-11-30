@@ -1,0 +1,9 @@
+{
+  "name": "salesfirstsystem",
+  "version": "1.22.0",
+  "description": "Content skills that put their result on the Salesfirstsystem canvas",
+  "author": {
+    "name": "Salesfirstsystem"
+  },
+  "license": "MIT"
+}

@@ -13,7 +13,7 @@ const showSafeZones = args.includes('--safe-zones')
 const showGrid = args.includes('--grid')
 const props = JSON.parse(readFileSync(join(dir, propsPath), 'utf8'))
 
-// GSAP from the pinned Hyperframes CLI, as a local file: a CDN fails the render in a VM without network. GIMC puts
+// GSAP from the pinned Hyperframes CLI, as a local file: a CDN fails the render in a VM without network. FutureFlowAI puts
 // the same file at vendor/gsap.min.js next to every composition it renders, so without npm install the build goes on
 // (only a local preview or render needs it here).
 const gsap = join(dir, 'vendor', 'gsap.min.js')
@@ -22,7 +22,7 @@ if (!existsSync(gsap)) {
   if (existsSync(bundled)) {
     mkdirSync(dirname(gsap), { recursive: true })
     copyFileSync(bundled, gsap)
-  } else console.warn('vendor/gsap.min.js missing: run npm install for a local render (hyperframes@0.9.61 ships GSAP 3.15.0); GIMC brings its own.')
+  } else console.warn('vendor/gsap.min.js missing: run npm install for a local render (hyperframes@0.9.61 ships GSAP 3.15.0); FutureFlowAI brings its own.')
 }
 
 const { html, beats, seconds } = composeReel(props, { dir, source: propsPath, safeZones: showSafeZones, grid: showGrid })

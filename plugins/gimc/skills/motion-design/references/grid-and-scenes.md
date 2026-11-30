@@ -1,6 +1,6 @@
-# Grid and scene types — GIMC's own layout system
+# Grid and scene types — FutureFlowAI's own layout system
 
-GIMC's layout for 9:16 reels, used by the scene types of [video-components](../../video-components/SKILL.md). The
+FutureFlowAI's layout for 9:16 reels, used by the scene types of [video-components](../../video-components/SKILL.md). The
 storyboard ([storyboard.md](storyboard.md)) fills the slots; safe areas: [safe-zones.md](safe-zones.md).
 
 ## The grid

@@ -1,10 +1,10 @@
 # Design system pages — layout, labels, recipes
 
-How a brandbook card looks and how to build it so GIMC accepts it unchanged and the render finds nothing. The
+How a brandbook card looks and how to build it so FutureFlowAI accepts it unchanged and the render finds nothing. The
 worked example is [plan-example.json](plan-example.json) + [plan-example-part2.json](plan-example-part2.json)
 (TEST-Studio Noord); every snippet below comes from it.
 
-**The shared stylesheet comes from GIMC.** Every card step has `base: "designsysteem"`: GIMC puts
+**The shared stylesheet comes from FutureFlowAI.** Every card step has `base: "designsysteem"`: FutureFlowAI puts
 [base.css](base.css) into the card right after the brand layer (and freezes it there, like the brand layer). Never
 copy base.css, or rules from it, into a card. A card's own `<style>` holds only what the base lacks; most cards
 need none.
@@ -26,7 +26,7 @@ logo's https URL from the brand.
   values only as *text* (a hex in a label) and for the dark palette swatches (the dark values are not variables in
   light mode). Fallbacks inside `var()` are neutral (`#1a1a1a`, `Georgia, serif`).
 
-## Variables GIMC provides (`use_brand: true`) and classes from the base
+## Variables FutureFlowAI provides (`use_brand: true`) and classes from the base
 
 `--brand-color-<role>` (bg, surface, text, muted, accent, accent-text, border, success, warning, danger, and each
 `extra` name), `--brand-font-<role>`, `--brand-text-<role>-size|line|weight|tracking`, `--brand-space-1…n`,
@@ -136,7 +136,7 @@ everything must fit inside it.
   a nav (logo, 3–4 links, button) and a hero; the email header has a logo bar, photo, headline, intro, button and
   a small footer.
 
-## What GIMC accepts (sanitizer and frame)
+## What FutureFlowAI accepts (sanitizer and frame)
 
 - Allowed: normal text and layout tags, `img` (`https:` or `data:image/…`), inline `svg`, tables, `<style>`,
   inline `<script>` and scripts from cdnjs.cloudflare.com, cdn.jsdelivr.net or unpkg.com with an exact version,
@@ -145,9 +145,9 @@ everything must fit inside it.
   `iframe`, links to other pages (`<a href>` only `#anchor`), `srcset`, CSS imports, `<style>` or `<script>` inside
   `<svg>`. So buttons and fields are `<span>`/`<div>` with `role` and `tabindex`. CSS comments are stripped.
 - Scripts: no network (`connect-src 'none'`), never navigate, only enrich what is already in the HTML. Never write
-  the text `data-gimc-brand` anywhere in your card (GIMC then thinks the brand layer is already there and leaves it
+  the text `data-gimc-brand` anywhere in your card (FutureFlowAI then thinks the brand layer is already there and leaves it
   out); find the brand variables via `document.styleSheets` instead, as the example's light/dark switch does.
 - Each card ≤ 1 MB (aim for ±2–9 KB without the base); each plan part at most ±40 KB; images are URLs, never base64
   photos.
-- Checking happens only through GIMC's render (the plan answer, `gimc.canvas_plan_status` or `gimc.canvas_render_html_card`):
-  never a local browser or your own screenshots, and never GIMC outside the GIMC tools (no curl, scripts or tokens).
+- Checking happens only through FutureFlowAI's render (the plan answer, `gimc.canvas_plan_status` or `gimc.canvas_render_html_card`):
+  never a local browser or your own screenshots, and never FutureFlowAI outside the FutureFlowAI tools (no curl, scripts or tokens).

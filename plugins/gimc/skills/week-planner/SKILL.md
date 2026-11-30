@@ -10,19 +10,19 @@ user-invokable: true
 argument-hint: "[optional: how many reels, platforms, or 'same as last week']"
 ---
 
-# Week planner in GIMC
+# Week planner in FutureFlowAI
 
-> **GIMC skill.** Call it "the GIMC Week Planner skill" in the user's language.
+> **FutureFlowAI skill.** Call it "the FutureFlowAI Week Planner skill" in the user's language.
 
 The user says one sentence; after that they only approve in the agenda. You talk to the user at **two moments at
 most**: the intake (section 2) and the week plan (section 4). After the plan is approved you make exactly the agreed number
-of reels without further questions. Only a real block (a GIMC tool that keeps failing, no connection) gets one short
+of reels without further questions. Only a real block (a FutureFlowAI tool that keeps failing, no connection) gets one short
 message.
 
 You direct; other skills do the work. Never write a hook, script, caption or schedule rule here that a skill below
 already has.
 
-**Few GIMC rounds.** Every `gimc.<tool>(…)` below runs inside `gimc_execute` (see `gimc-canvas`, references/code-mode.md).
+**Few FutureFlowAI rounds.** Every `gimc.<tool>(…)` below runs inside `gimc_execute` (see `gimc-canvas`, references/code-mode.md).
 Do each phase in as few executes as you can: context, accounts, schedule and media check together (sections 1–2); the
 frames of a phase in one; review and scheduling together (section 6). Return only what you need (ids, counts, short
 lines), never whole lists. Subagents still work one per reel.
@@ -31,10 +31,10 @@ lines), never whole lists. Subagents still work one per reel.
 | Step | Skill |
 |---|---|
 | Board, frames, cards, media, folder note | `gimc-canvas` |
-| Last week's numbers | `social-analytics-report` (reads GIMC insights) |
+| Last week's numbers | `social-analytics-report` (reads FutureFlowAI insights) |
 | Competitors | `competitor-teardown` |
 | Trends and sounds | `trend-spotter` |
-| Posting days and times | `best-time-scheduler` (reads GIMC insights) |
+| Posting days and times | `best-time-scheduler` (reads FutureFlowAI insights) |
 | The week plan (day, theme, hook, format) | `content-calendar` |
 | One reel | `reel-scripter` (the script) → `reel-builder`, or `content-factory` steps 3–6 (never its posting steps) |
 | Caption | `caption-and-hashtags` |
@@ -110,7 +110,7 @@ approval of the week plan. Always go on to section 4 and wait for "ok" before yo
 2. Platforms (default: the connected ones).
 3. Tone and goal (growth, leads, authority; the CTA keyword if a comment → DM is wanted).
 4. Extra steps before planning: last week's numbers, competitors (which handles), trends, or something the user names.
-5. Media: what you found, and "upload more on the board in GIMC or give me the files". Not enough for the number:
+5. Media: what you found, and "upload more on the board in FutureFlowAI or give me the files". Not enough for the number:
    a concrete proposal to choose from — fewer reels, reuse or remix earlier reels, or faceless/animation reels — with
    your recommendation.
 6. Music: a mood, or "you pick".
@@ -197,8 +197,8 @@ async () => {
 2. Then one `gimc.canvas_schedule_posts` call for all reels (`skill: "week-planner"`, the `run_id`): per reel `item_id` of
    the final video card, `scheduled_at`, `platforms`, and `options` with what the subagent returned, in this shape:
    `options.instagram.audio = { audioId, title, artist, audioVolume, videoVolume }` (volumes whole numbers 0–100) and
-   `options.instagram.cover = { kind: "frame", offsetMs }`. No `caption`: GIMC takes `data.caption`.
-3. Never put a reel at the platform yourself and never call it "ready" or "live" before it is approved. GIMC puts an
+   `options.instagram.cover = { kind: "frame", offsetMs }`. No `caption`: FutureFlowAI takes `data.caption`.
+3. Never put a reel at the platform yourself and never call it "ready" or "live" before it is approved. FutureFlowAI puts an
    approved post at the platform; that is not your step.
 
 ## 7. Close
@@ -222,9 +222,9 @@ Use the subagent tool you have (Agent or Task in Claude Code, subagents in Cowor
 subagent does not see this chat. Fill in every `<…>`:
 
 ```
-You make <reel 2 of 3 | the step "Trends"> for the GIMC week <week> of <company>, with the GIMC tools
+You make <reel 2 of 3 | the step "Trends"> for the FutureFlowAI week <week> of <company>, with the FutureFlowAI tools
 (gimc_search to find a tool, gimc_execute to run gimc.<tool>(…) in code; few executes, return only what you need).
-Workspace org_id <id> (pass it on every GIMC call) · board_id <id> · your frame_id <id> · run_id <run_id>.
+Workspace org_id <id> (pass it on every FutureFlowAI call) · board_id <id> · your frame_id <id> · run_id <run_id>.
 Follow the skill <reel-builder | trend-spotter | …> and gimc-canvas. Cards only in your frame, with skill and
 run_id; never a new frame or board, never the folder note, never another frame.
 Draw a derived line from <source card id: the week plan card, or the media card you use> to your result card.
@@ -241,8 +241,8 @@ Return at most 10 lines: item_id of the result card (a new card you made in this
 audioVolume, videoVolume as whole numbers 0–100} or none, cover offsetMs (a frame of the video), and anything that failed.
 ```
 
-No subagent tool, or it cannot reach GIMC: do the same briefs yourself, one after another, in the same order. The
+No subagent tool, or it cannot reach FutureFlowAI: do the same briefs yourself, one after another, in the same order. The
 result is the same; it only takes longer.
 
-If a GIMC tool fails, say what failed in one sentence and go on with what works (`gimc-canvas` hard rule 1). Never
+If a FutureFlowAI tool fails, say what failed in one sentence and go on with what works (`gimc-canvas` hard rule 1). Never
 skip step 6 for a reel that is on the board.

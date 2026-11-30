@@ -1,4 +1,4 @@
-# Layout on the GIMC canvas
+# Layout on the FutureFlowAI canvas
 
 The board is read left to right, step by step. All steps of a run stay on one board (chosen once, see SKILL.md §3); each step is a frame — a section — on that board, never a board of its own. Measure everything from the numbers below so frames and cards never overlap and the board looks the same every run.
 
@@ -10,7 +10,7 @@ The board is read left to right, step by step. All steps of a run stay on one bo
 | Media card (`video`, `image`, `carousel`, `link`) | 240×480 | 9:16 phone frame; the frame follows the real aspect of the file |
 | Landscape video or image (16:9) | 480×300 | pass w/h when creating the card, or `gimc.canvas_move_items` with one move: same x/y, new w/h |
 | Square image (1:1) | 320×360 | idem |
-| Frame | 900×760 | start size; GIMC fits your frames to their cards after each call (see "Design principles") |
+| Frame | 900×760 | start size; FutureFlowAI fits your frames to their cards after each call (see "Design principles") |
 
 Inside a frame: 40 px padding left, 56 px from the top (room for the title).
 
@@ -46,7 +46,7 @@ On a new run, the very first call comes before any content work: the frame "1 ·
 
 Frames go first in `items`; cards refer to a new frame by its `ref`, to an existing frame by its id. `from`/`to` take refs or existing ids. The whole call succeeds or nothing is created.
 
-Leave x/y off cards that have a `frame_id`: GIMC places them on a free spot inside the frame. Pass `frame_id` or x/y, never both.
+Leave x/y off cards that have a `frame_id`: FutureFlowAI places them on a free spot inside the frame. Pass `frame_id` or x/y, never both.
 
 ## Design principles (a tidy board)
 
@@ -54,7 +54,7 @@ Check them with `tidy` in `gimc.canvas_board_overview`: `ok: true` means none of
 
 1. **Reading direction.** A series or the steps of a run go left → right, frames on one row with the same `y`; detail goes top → bottom inside a frame. The number goes in the frame title ("#1 · …", "2 · Hooks").
 2. **Grid and sizes.** Default card widths per kind (table above), 40 px between cards, 260 px between frames. Never overlap (`overlaps`), never a card sticking out of its frame (`sticking_out`), no loose cards outside frames (`outside_frames`).
-3. **Frames fit their content.** Never make a frame larger than its cards need. GIMC fits frames you placed after each call; a frame a person made too large you fit only when the user asks to tidy the board: `gimc.canvas_move_items` with `fit_frames` (frame ids). `oversized_frames` lists them.
+3. **Frames fit their content.** Never make a frame larger than its cards need. FutureFlowAI fits frames you placed after each call; a frame a person made too large you fit only when the user asks to tidy the board: `gimc.canvas_move_items` with `fit_frames` (frame ids). `oversized_frames` lists them.
 4. **Arrows only when they mean something:** real order or origin, between neighbours, with a label of ≤ 4 words. No long arrows across the board (`long_arrows`); archive them with `gimc.canvas_archive_link`.
 5. **One place per thing.** Change an existing card instead of placing a new version next to it. Old versions: archive them, or move them to a separate frame "Oude versies" at the end of the row or below it — never between current work. No duplicate titles (`duplicate_titles`).
 6. **Status is visible and single.** Approval goes through the approve button (`gimc.canvas_request_review`), not through a status card that says the same. Colours only with their fixed meaning (the app's colours), never random.
@@ -67,7 +67,7 @@ Check them with `tidy` in `gimc.canvas_board_overview`: `ok: true` means none of
 
 The error names what is in the way. Then:
 
-- The frame is yours (you created it this run): grow it with `gimc.canvas_move_items` (one move: same x/y, larger w/h; the cards stay put) and place again; GIMC fits it to its cards after that placement. Check first in the overview that the larger frame does not run into the next frame; if it would, grow it downward (h) instead of sideways.
+- The frame is yours (you created it this run): grow it with `gimc.canvas_move_items` (one move: same x/y, larger w/h; the cards stay put) and place again; FutureFlowAI fits it to its cards after that placement. Check first in the overview that the larger frame does not run into the next frame; if it would, grow it downward (h) instead of sideways.
 - The frame was placed or moved by a person: don't touch it. Create a continuation frame directly below it ("2 · Hooks (vervolg)", same width, 60 px gap) if the board overview shows free space there, otherwise at `next_free`, with an `arrow` from the full frame, and place the cards there.
 
 ## Arrows and lineage
@@ -78,7 +78,7 @@ The error names what is in the way. Then:
 
 ## HTML cards
 
-One self-contained page of at most 1 MB, styles in `<style>`. Allowed: scripts inline or from cdnjs, jsdelivr or unpkg, Google Fonts and https images. GIMC removes forms, frames, outside links and scripts from other hosts and names them in `removed`. A card can't reach GIMC data. A new version is a new card with `parent_id` and relation `variant`.
+One self-contained page of at most 1 MB, styles in `<style>`. Allowed: scripts inline or from cdnjs, jsdelivr or unpkg, Google Fonts and https images. FutureFlowAI removes forms, frames, outside links and scripts from other hosts and names them in `removed`. A card can't reach FutureFlowAI data. A new version is a new card with `parent_id` and relation `variant`.
 
 ## Plans
 
@@ -89,7 +89,7 @@ A whole board in one go (a brandbook, frames with HTML cards) is one `gimc.canva
 - Over ±40 KB, send it in parts: each next part with `append: true` and the `run_id` of the previous answer (done, within 15 minutes), without `board_id` or `board`; refs stay valid and `render: true` covers all parts.
 - With `render: true` the answer (up to 90 s) brings a check per HTML card and a contact sheet: fix findings before saying done.
 - A long plan answers `running` after 25 s: follow it with `gimc.canvas_plan_status` and that `run_id`.
-- Check cards only through GIMC's render (that answer or `gimc.canvas_render_html_card`), never with a local browser or screenshots. The render runs the card's scripts (`scripts: true`, as in the side panel); without scripts it shows the card as on the board.
+- Check cards only through FutureFlowAI's render (that answer or `gimc.canvas_render_html_card`), never with a local browser or screenshots. The render runs the card's scripts (`scripts: true`, as in the side panel); without scripts it shows the card as on the board.
 
 ## The reference run: "TEST Eindvideo · zo is hij gemaakt"
 

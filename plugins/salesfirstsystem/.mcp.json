@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "salesfirstsystem": {
+      "type": "http",
+      "url": "https://app.salesfirstsystem.com/api/mcp"
+    }
+  }
+}

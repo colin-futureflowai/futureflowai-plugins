@@ -1,4 +1,4 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`media-use/audio/references/remove-background.md`), Apache-2.0. GIMC-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`media-use/audio/references/remove-background.md`), Apache-2.0. FutureFlowAI-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
 
 # Background Removal
 

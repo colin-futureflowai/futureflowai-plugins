@@ -6,7 +6,7 @@ import { SafeArea } from './SafeArea.mjs'
 
 /**
  * Words a caption page never ends on (articles, prepositions, conjunctions, pronouns that open a clause), in the
- * languages GIMC reels are made in. A page that would end on one takes the next word too.
+ * languages FutureFlowAI reels are made in. A page that would end on one takes the next word too.
  */
 const WEAK = new Set(
   (

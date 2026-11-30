@@ -47,9 +47,9 @@ contradicts my own data.
 
 **Next:** [content-pillar-builder](../content-pillar-builder/SKILL.md) → [content-calendar](../content-calendar/SKILL.md)
 
-## Take the input from GIMC
+## Take the input from FutureFlowAI
 
-- Numbers of the company's own social accounts and posts: when GIMC is connected (a tool whose name ends in `gimc_execute`), read them with `gimc.social_get_insights` inside `gimc_execute` instead of asking the user to paste them, as the `social-insights` skill describes, and say which accounts and period you used. Pasted numbers still work when GIMC has no connected account or the user brings other numbers. More blocks on request with `include` (`growth`, `engagement`, `formats`, `online`, `audience`, `stories`): each has a `status`; on `no_data` give its `reason` in plain words (for example "Instagram geeft dit pas vanaf 100 volgers."), never a 0. Live analyses (content decay, posting frequency, a competitor by handle) come from `gimc.social_get_analysis`, also with a status and reason. When the result is an HTML card on the canvas, its numbers, charts and post cards may be canvas code (`live-*` tags that GIMC fills with real data; see the `marketing-report` skill and `gimc.canvas_code`), so no number is typed by hand.
+- Numbers of the company's own social accounts and posts: when FutureFlowAI is connected (a tool whose name ends in `gimc_execute`), read them with `gimc.social_get_insights` inside `gimc_execute` instead of asking the user to paste them, as the `social-insights` skill describes, and say which accounts and period you used. Pasted numbers still work when FutureFlowAI has no connected account or the user brings other numbers. More blocks on request with `include` (`growth`, `engagement`, `formats`, `online`, `audience`, `stories`): each has a `status`; on `no_data` give its `reason` in plain words (for example "Instagram geeft dit pas vanaf 100 volgers."), never a 0. Live analyses (content decay, posting frequency, a competitor by handle) come from `gimc.social_get_analysis`, also with a status and reason. When the result is an HTML card on the canvas, its numbers, charts and post cards may be canvas code (`live-*` tags that FutureFlowAI fills with real data; see the `marketing-report` skill and `gimc.canvas_code`), so no number is typed by hand.
 
   ```js
   async () => {
@@ -62,14 +62,14 @@ contradicts my own data.
   ```
 
 
-## Put it on GIMC
+## Put it on FutureFlowAI
 
-When the work above is done, put the result on the GIMC canvas. Follow the `gimc-canvas` skill for how.
+When the work above is done, put the result on the FutureFlowAI canvas. Follow the `gimc-canvas` skill for how.
 
 - Create the card(s) with kind `analysis` in frame "Analyse", with `skill: "content-audit"` and the `run_id` of this run.
 - If this work came from a card on the board, draw a line with relation `derived` from that source card to the new card(s).
 - Then close in the chat with 1–3 sentences: what is ready, on which board or card, the link (`app_url` from the answer) and what the user can do now. Don't repeat in the chat what is on the canvas (no card texts, no list of titles), unless the user asks for the text there.
-- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, GIMC data or a source you name; anything else is marked "aanname" on the card.
+- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, FutureFlowAI data or a source you name; anything else is marked "aanname" on the card.
 - In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `gimc-canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `gimc-canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`gimc-canvas` §4).
 
 ```js

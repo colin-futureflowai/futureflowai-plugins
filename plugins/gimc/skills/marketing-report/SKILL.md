@@ -1,7 +1,7 @@
 ---
 name: marketing-report
 description: >
-  Makes a report on the canvas as one HTML card with canvas code: you write the findings, GIMC fills
+  Makes a report on the canvas as one HTML card with canvas code: you write the findings, FutureFlowAI fills
   in every number, chart and post (video included) from its own data. Setups live in the folder note;
   without one it asks first. Use when the user says "maak een rapport", "weekrapport", "maandrapport",
   "rapportage", "beste tijden", "wij tegenover concurrent", "marketing report", "report on my
@@ -10,20 +10,20 @@ user-invokable: true
 argument-hint: "[setup name, period, account or competitor]"
 license: MIT
 metadata:
-  author: GIMC
+  author: FutureFlowAI
   version: "1.4.1"
   category: analytics
 ---
 
-# Marketing report in GIMC
+# Marketing report in FutureFlowAI
 
-> **GIMC skill.** Call it "the GIMC Marketing Report skill" in the user's language.
+> **FutureFlowAI skill.** Call it "the FutureFlowAI Marketing Report skill" in the user's language.
 >
-> **GIMC tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
+> **FutureFlowAI tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
 > `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
 
 You write the report yourself: layout, headline, findings in plain language, order. **Every number, chart and post in
-it is a canvas-code tag** (`<live-value>`, `<live-chart>`, `<live-post>`, `<live-posts>`, `<live-table>`) that GIMC
+it is a canvas-code tag** (`<live-value>`, `<live-chart>`, `<live-post>`, `<live-posts>`, `<live-table>`) that FutureFlowAI
 fills in with real data when the card is shown. You never type a number into the report. Colin: "Claude makes the
 report, but for numbers and data it uses our building blocks."
 
@@ -85,12 +85,12 @@ Turn the setup's period into fixed dates for **this** run, in Amsterdam time:
 
 **Older periods are fine** ("oktober", "Q3", "de zomer"): a report can go back as far as the data does (see §4,
 `coverage`). Posts usually go back 90 days from the connection; account figures 90 days; growth per day only from the
-day GIMC started measuring. Need posts from before `coverage.posts_from`? Read once with
+day FutureFlowAI started measuring. Need posts from before `coverage.posts_from`? Read once with
 `gimc.social_get_insights({ period_days: 0, refresh: true })` (only reads from the platforms, at most once every 15
 minutes) and read `coverage` again.
 
 **A report always uses `from` and `to`, never `range`.** A report is fixed per run: a setup "always the last week" means
-every run makes a new report with the dates of that week, and GIMC freezes those numbers once the data is complete
+every run makes a new report with the dates of that week, and FutureFlowAI freezes those numbers once the data is complete
 (until then the card shows "voorlopig"). `range` is only for a live numbers card without written conclusions.
 
 ## 4. Read before you write (one execute)
@@ -112,7 +112,7 @@ the report entirely**: no tag, no heading, no sentence about it. Do not show a p
 
 | Part | Needs |
 |---|---|
-| groei, `followers.gained`/`lost` | `follower_changes_from` ≤ F (GIMC measures this from the connection; there is no history) |
+| groei, `followers.gained`/`lost` | `follower_changes_from` ≤ F (FutureFlowAI measures this from the connection; there is no history) |
 | `followers.growth`, kerncijfer volgers | `followers_from` ≤ F (otherwise leave out growth; `followers.count` alone is fine) |
 | resultaten (`profile_views`, `website_clicks`) | `account_metrics_from` ≤ F |
 | formaten | `formats_from` ≤ F |
@@ -121,7 +121,7 @@ the report entirely**: no tag, no heading, no sentence about it. Do not show a p
 
 `compare="previous"` only when the same day is also ≤ the start of the period before (F minus the period's length);
 otherwise drop `compare` on that tag. Left parts out? Add one small grey line at the bottom ("Groei per dag volgt zodra
-GIMC die heeft gemeten."), no numbers, no reasons per part.
+FutureFlowAI die heeft gemeten."), no numbers, no reasons per part.
 
 ```js
 async () => {
@@ -152,8 +152,8 @@ One self-contained page (format `page`), short and visual, in the user's languag
    No typed digits in the findings (dates in the headline are fine). A part without data: the tag shows the reason;
    don't repeat it in your own sentence.
 3. The parts of the setup, in order, each as its tags (the mapping per part: [references/setups.md](references/setups.md)).
-4. Posts as `<live-post>` (one featured post, video big) or `<live-posts>` (a ranking). GIMC shows the post's own video
-   or image from GIMC storage, or "Beeld niet bewaard".
+4. Posts as `<live-post>` (one featured post, video big) or `<live-posts>` (a ranking). FutureFlowAI shows the post's own video
+   or image from FutureFlowAI storage, or "Beeld niet bewaard".
    **A featured Facebook reel (or TikTok video) gets its watch graph** right under it:
    `<live-chart data="post.retention" post="ID" view="retention"></live-chart>` (who is still watching, drop-off per
    second as bars with a smooth curve, and the median), plus **one sentence about the median** with the number as a tag:
@@ -164,7 +164,7 @@ One self-contained page (format `page`), short and visual, in the user's languag
 5. **Charts are yours to design.** The short form `<live-chart data="…" view="line|bars|heatmap">` is a quick default.
    For a chart that tells the story, put a **Vega-Lite spec** (JSON) inside `<live-chart from="…" to="…">…</live-chart>`:
    layers, a second axis, posts as dots on the follower line, `@previous` for last period as a faint line, a trend
-   line (`regression` or `loess`), annotations, brand colours as `var(--brand-primary, #hex)`. Every `data` is only `{"name": "<data-name>"}`; GIMC
+   line (`regression` or `loess`), annotations, brand colours as `var(--brand-primary, #hex)`. Every `data` is only `{"name": "<data-name>"}`; FutureFlowAI
    fills in the rows and draws it, so you still type no numbers. Fields, data names and a full example:
    `chart_spec` in `gimc.canvas_code({ mode: 'reference' })`.
    **Posts stay clickable.** A click on a post opens its panel (numbers, video, watch graph), on the board too: post
@@ -181,7 +181,7 @@ options) and check again until `ok` is true. A tag error that slips through show
 
 The folder's brand applies by itself (`--brand-*` variables); use them for colours, never hard-coded brand colours.
 
-## 6. Put it on GIMC (one execute)
+## 6. Put it on FutureFlowAI (one execute)
 
 Follow `gimc-canvas` for the board. One run, one `run_id` (`rapport-<name>-<to>`):
 
@@ -213,7 +213,7 @@ async () => {
 **At most three sentences, one paragraph, no lists or headings**: which report is ready, where
 (`folder › board › frame`) with the link (`app_url`), and what the user can do now (open the card, or **Code** to
 adjust it). Everything else is on the card: no numbers, findings, missing parts or their reasons, next steps, tables,
-remarks about your own retries, or unrelated inbox items. Only a real block (a GIMC tool that keeps failing) gets one
+remarks about your own retries, or unrelated inbox items. Only a real block (a FutureFlowAI tool that keeps failing) gets one
 more short sentence.
 
 After a one-off report without a setup, the question whether to save it as a setup is the third sentence.

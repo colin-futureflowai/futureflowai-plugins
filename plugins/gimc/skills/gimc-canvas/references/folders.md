@@ -1,6 +1,6 @@
 # Folders and folder notes
 
-Boards live in folders, usually one per client or campaign, and folders can hold folders. Every folder has one markdown note: its memory, read by you at the start of work and updated at the end of a run, like a CLAUDE.md per directory. People can read and edit the note in GIMC too.
+Boards live in folders, usually one per client or campaign, and folders can hold folders. Every folder has one markdown note: its memory, read by you at the start of work and updated at the end of a run, like a CLAUDE.md per directory. People can read and edit the note in FutureFlowAI too.
 
 ## What you get from the tools
 
