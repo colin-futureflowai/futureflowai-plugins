@@ -20,16 +20,18 @@ const partners = readdirSync(tmp).filter((d) => d !== 'futureflowai')
 
 /** Kopie van een plugin die blijft werken, met een melding die de gebruiker bij elke sessie ziet (SessionStart-hook). */
 function legacyCopy(from, to, { name, installId, repo }) {
+  // Weghalen: altijd de oude plugin (`<naam>@gimc`, de lokale marketplacenaam van wie hem al had), nooit de nieuwe.
+  const uninstall = `/plugin uninstall ${name}@gimc`
   cpSync(from, to, { recursive: true })
   const plugin = manifest(to)
   plugin.name = name
-  plugin.description = `Deprecated: this plugin has moved. Install ${installId} (/plugin marketplace add ${repo}, then /plugin install ${installId}) and remove this one.`
+  plugin.description = `Deprecated: this plugin has moved. Run /plugin marketplace add ${repo} and /plugin install ${installId}, then ${uninstall} (the old one only).`
   writeJson(resolve(to, '.claude-plugin/plugin.json'), plugin)
   // De servernaam blijft gelijk aan de plugin (geen nieuwe login). Bij gimc was dat 'gimc'.
   const mcp = readJson(resolve(to, '.mcp.json'))
   const [[, server]] = Object.entries(mcp.mcpServers)
   writeJson(resolve(to, '.mcp.json'), { mcpServers: { [name]: server } })
-  const message = `This plugin (${name}) has moved: run /plugin marketplace add ${repo} and /plugin install ${installId}, then remove ${name}.`
+  const message = `This plugin (${name}) has moved: run /plugin marketplace add ${repo} and /plugin install ${installId}, then run ${uninstall} (remove only the old ${name}@gimc, never the new plugin).`
   mkdirSync(resolve(to, 'hooks'), { recursive: true })
   writeJson(resolve(to, 'hooks/hooks.json'), {
     hooks: { SessionStart: [{ hooks: [{ type: 'command', command: `printf '%s\\n' '${JSON.stringify({ systemMessage: message })}'` }] }] },

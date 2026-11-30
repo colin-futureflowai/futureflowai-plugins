@@ -41,6 +41,10 @@ const fs = require('fs'), dir = '$tmp'
 const versions = fs.readdirSync(dir).map((d) => JSON.parse(fs.readFileSync(dir + '/' + d + '/.claude-plugin/plugin.json')).version)
 if (new Set(versions).size !== 1 || versions[0] !== '$version') { console.error('update.sh: versies verschillen: ' + versions); process.exit(1) }"
 
+# Een partner komt pas in de app (plugin-stap op /mcp) als zijn plugin-id in partnerMarketplaces staat.
+for id in $(ls "$tmp" | grep -v '^futureflowai$'); do
+  node -e "if (!require('$app/plugin/brand.json').partnerMarketplaces.includes('$id')) { console.error('update.sh: zet \"$id\" in partnerMarketplaces in gimc-app/plugin/brand.json (eerst de repo $id-plugins aanmaken en vullen)'); process.exit(1) }"
+done
 node "$here/scripts/assemble.mjs" "$tmp" "$version"
 claude plugin validate "$here" >/dev/null
 for id in $(ls "$tmp" | grep -v '^futureflowai$'); do claude plugin validate "$PARTNER_REPOS_DIR/$id-plugins" >/dev/null; done

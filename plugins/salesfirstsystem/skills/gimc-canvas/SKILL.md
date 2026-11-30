@@ -3,7 +3,7 @@ name: gimc-canvas
 description: The Salesfirstsystem hub. How to put work on the Salesfirstsystem canvas (boards, frames, cards, arrows, run_id and skill, media, notes and tasks) and which Salesfirstsystem skill takes the next step. Use when a skill says "Put it on Salesfirstsystem" or "follow gimc-canvas", or the user says "put it on Salesfirstsystem", "zet het op het canvas", "op het bord", "zet deze kaart", "maak het bord netjes", "zet de afbeelding op het canvas", "pak mijn notities op", "pak mijn opdrachten op", or asks why the canvas or an upload failed.
 ---
 
-DEPRECATED PLUGIN: once per conversation, tell the user in one sentence that this plugin has moved: "This plugin (salesfirstsystem) has moved: run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then remove salesfirstsystem."
+DEPRECATED PLUGIN: once per conversation, tell the user in one sentence that this plugin has moved: "This plugin (salesfirstsystem) has moved: run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then run /plugin uninstall salesfirstsystem@gimc (remove only the old salesfirstsystem@gimc, never the new plugin)."
 
 # Salesfirstsystem canvas
 

@@ -1,4 +1,4 @@
-> **Deprecated.** This plugin (salesfirstsystem) has moved: run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then remove salesfirstsystem.
+> **Deprecated.** This plugin (salesfirstsystem) has moved: run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then run /plugin uninstall salesfirstsystem@gimc (remove only the old salesfirstsystem@gimc, never the new plugin).
 
 # Salesfirstsystem
 

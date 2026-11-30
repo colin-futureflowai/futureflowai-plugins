@@ -16,13 +16,13 @@
     {
       "name": "salesfirstsystem",
       "source": "./plugins/salesfirstsystem",
-      "description": "Deprecated: this plugin has moved. Install salesfirstsystem@salesfirstsystem (/plugin marketplace add colin-futureflowai/salesfirstsystem-plugins, then /plugin install salesfirstsystem@salesfirstsystem) and remove this one.",
+      "description": "Deprecated: this plugin has moved. Run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then /plugin uninstall salesfirstsystem@gimc (the old one only).",
       "version": "1.23.0"
     },
     {
       "name": "gimc",
       "source": "./plugins/gimc",
-      "description": "Deprecated: this plugin has moved. Install futureflowai@futureflowai (/plugin marketplace add colin-futureflowai/futureflowai-plugins, then /plugin install futureflowai@futureflowai) and remove this one.",
+      "description": "Deprecated: this plugin has moved. Run /plugin marketplace add colin-futureflowai/futureflowai-plugins and /plugin install futureflowai@futureflowai, then /plugin uninstall gimc@gimc (the old one only).",
       "version": "1.23.0"
     }
   ]

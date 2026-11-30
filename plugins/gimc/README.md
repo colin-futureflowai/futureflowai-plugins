@@ -1,4 +1,4 @@
-> **Deprecated.** This plugin (gimc) has moved: run /plugin marketplace add colin-futureflowai/futureflowai-plugins and /plugin install futureflowai@futureflowai, then remove gimc.
+> **Deprecated.** This plugin (gimc) has moved: run /plugin marketplace add colin-futureflowai/futureflowai-plugins and /plugin install futureflowai@futureflowai, then run /plugin uninstall gimc@gimc (remove only the old gimc@gimc, never the new plugin).
 
 # FutureFlowAI
 
