@@ -1,4 +1,8 @@
 {
-  "gimc": { "mcpUrl": "https://app.futureflowai.app/api/mcp" },
-  "partners": ["app.salesfirstsystem.com"]
+  "futureflowai": {
+    "mcpUrl": "https://app.futureflowai.app/api/mcp"
+  },
+  "partners": [
+    "app.salesfirstsystem.com"
+  ]
 }

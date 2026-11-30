@@ -1,8 +1,10 @@
+> **Verouderd.** Installeer `/plugin install futureflowai@futureflowai` en verwijder deze plugin (`gimc`).
+
 # FutureFlowAI
 
 FutureFlowAI is a plugin that brings 54 content skills (hooks, reels, carousels, captions, research and more) and
 FutureFlowAI's own skills together with a connection to your FutureFlowAI workspace. When you ask for it, a skill puts its
-result as a card on your FutureFlowAI canvas, so the whole content process stays in one place. Version 1.22.0.
+result as a card on your FutureFlowAI canvas, so the whole content process stays in one place. Version 1.23.0.
 
 ## Skills at a glance
 

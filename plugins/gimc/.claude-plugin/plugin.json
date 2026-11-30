@@ -1,7 +1,7 @@
 {
   "name": "gimc",
-  "version": "1.22.0",
-  "description": "Content skills that put their result on the FutureFlowAI canvas",
+  "version": "1.23.0",
+  "description": "Verouderd: installeer futureflowai@futureflowai (/plugin install futureflowai@futureflowai). Deze plugin werkt nog, maar krijgt geen nieuwe naam meer.",
   "author": {
     "name": "FutureFlowAI"
   },

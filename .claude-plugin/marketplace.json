@@ -1,5 +1,5 @@
 {
-  "name": "gimc",
+  "name": "futureflowai",
   "owner": {
     "name": "FutureFlowAI"
   },
@@ -8,16 +8,22 @@
   },
   "plugins": [
     {
-      "name": "gimc",
-      "source": "./plugins/gimc",
+      "name": "futureflowai",
+      "source": "./plugins/futureflowai",
       "description": "Content skills that put their result on the FutureFlowAI canvas",
-      "version": "1.22.0"
+      "version": "1.23.0"
     },
     {
       "name": "salesfirstsystem",
       "source": "./plugins/salesfirstsystem",
       "description": "Content skills that put their result on the Salesfirstsystem canvas",
-      "version": "1.22.0"
+      "version": "1.23.0"
+    },
+    {
+      "name": "gimc",
+      "source": "./plugins/gimc",
+      "description": "Verouderd: installeer futureflowai@futureflowai (/plugin install futureflowai@futureflowai). Deze plugin werkt nog, maar krijgt geen nieuwe naam meer.",
+      "version": "1.23.0"
     }
   ]
 }

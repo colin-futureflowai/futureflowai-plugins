@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "futureflowai": {
+      "type": "http",
+      "url": "https://app.futureflowai.app/api/mcp"
+    }
+  }
+}

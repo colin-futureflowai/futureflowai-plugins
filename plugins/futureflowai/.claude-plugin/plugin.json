@@ -1,0 +1,9 @@
+{
+  "name": "futureflowai",
+  "version": "1.23.0",
+  "description": "Content skills that put their result on the FutureFlowAI canvas",
+  "author": {
+    "name": "FutureFlowAI"
+  },
+  "license": "MIT"
+}

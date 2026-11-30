@@ -5,7 +5,7 @@ description: The FutureFlowAI hub. How to put work on the FutureFlowAI canvas (b
 
 # FutureFlowAI canvas
 
-This is plugin version 1.22.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the FutureFlowAI download).
+This is plugin version 1.23.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the FutureFlowAI download).
 
 The FutureFlowAI canvas (`/marketing/canvas`) is the user's content board. People watch it while you work: make it read like the story of the run.
 
