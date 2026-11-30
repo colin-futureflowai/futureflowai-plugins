@@ -1,17 +1,23 @@
 {
   "name": "gimc",
   "owner": {
-    "name": "GIMC"
+    "name": "FutureFlowAI"
   },
   "metadata": {
-    "description": "Officiële Claude-plugins van GIMC"
+    "description": "Officiële Claude-plugins van FutureFlowAI en haar partners"
   },
   "plugins": [
     {
       "name": "gimc",
       "source": "./plugins/gimc",
-      "description": "Content skills that put their result on the GIMC canvas",
-      "version": "1.21.0"
+      "description": "Content skills that put their result on the FutureFlowAI canvas",
+      "version": "1.22.0"
+    },
+    {
+      "name": "salesfirstsystem",
+      "source": "./plugins/salesfirstsystem",
+      "description": "Content skills that put their result on the Salesfirstsystem canvas",
+      "version": "1.22.0"
     }
   ]
 }

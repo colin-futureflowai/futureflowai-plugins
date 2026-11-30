@@ -1,8 +1,8 @@
-# Media on the GIMC canvas
+# Media on the FutureFlowAI canvas
 
-Video and images are uploaded as files, never pasted through the conversation (a video does not fit). The upload is one signed HTTP PUT straight to GIMC's storage, then GIMC checks the file.
+Video and images are uploaded as files, never pasted through the conversation (a video does not fit). The upload is one signed HTTP PUT straight to FutureFlowAI's storage, then FutureFlowAI checks the file.
 
-Accepted: `video/mp4`, `video/quicktime` (mov), `video/webm`, `image/png`, `image/jpeg`, `image/webp`; max 200 MB. GIMC checks the real bytes: a file whose content does not match its type is rejected.
+Accepted: `video/mp4`, `video/quicktime` (mov), `video/webm`, `image/png`, `image/jpeg`, `image/webp`; max 200 MB. FutureFlowAI checks the real bytes: a file whose content does not match its type is rejected.
 
 ## The flow
 
@@ -26,13 +26,13 @@ curl -sS -X PUT -H "Content-Type: video/mp4" --data-binary @final.mp4 \
 
 Content-Type must be the same mime you gave in step 3. 200 means stored. Quote the URL: it contains `?token=`.
 
-**5. Complete.** `gimc.canvas_media_complete` with `item_id` and `path` (exactly as returned). GIMC checks the file; `media_status: ready` means the card now plays. A rejected file (wrong type, empty) leaves the card on "rejected": fix the file and repeat from step 3 with the same `item_id`.
+**5. Complete.** `gimc.canvas_media_complete` with `item_id` and `path` (exactly as returned). FutureFlowAI checks the file; `media_status: ready` means the card now plays. A rejected file (wrong type, empty) leaves the card on "rejected": fix the file and repeat from step 3 with the same `item_id`.
 
 Not completed → the card shows "upload niet afgerond". You can always request a new link for that `item_id` and try again.
 
 ### One loose file
 
-For a single file without other cards, skip step 1: call `gimc.canvas_media_upload_url` without `item_id`, with `board_id` and `frame_id` (or x/y, not both), plus `skill`, `run_id`, and `parent_id` + `relation` if it came from a card. GIMC creates the card (kind from the mime, titled with the file name). Afterwards give it a real title and body with `gimc.canvas_update_item`.
+For a single file without other cards, skip step 1: call `gimc.canvas_media_upload_url` without `item_id`, with `board_id` and `frame_id` (or x/y, not both), plus `skill`, `run_id`, and `parent_id` + `relation` if it came from a card. FutureFlowAI creates the card (kind from the mime, titled with the file name). Afterwards give it a real title and body with `gimc.canvas_update_item`.
 
 ## Poster for a video
 
@@ -46,9 +46,9 @@ Then `gimc.canvas_media_upload_url` with the video's `item_id`, `role: "poster"`
 
 ## Social video from another account (inspiration, research)
 
-A reel, TikTok or YouTube video you found (scraped, searched, or a link the user gave) is a `link` card, never an uploaded copy of the video (that is someone else's content). GIMC shows it like our own video cards: a phone frame with the thumbnail, the platform and account on top, a play button that opens the platform player only when someone clicks, and the numbers below.
+A reel, TikTok or YouTube video you found (scraped, searched, or a link the user gave) is a `link` card, never an uploaded copy of the video (that is someone else's content). FutureFlowAI shows it like our own video cards: a phone frame with the thumbnail, the platform and account on top, a play button that opens the platform player only when someone clicks, and the numbers below.
 
-1. **The card** in `gimc.canvas_create_items`: `kind: "link"`, `source_url` (the post URL as the platform shows it; GIMC derives `platform`), `title` (the hook or caption's first line, short), `account_handle` (without `@`), `posted_at` (ISO, if known), `body` (why it matters, a few lines), `skill`, `run_id`, `frame_id`.
+1. **The card** in `gimc.canvas_create_items`: `kind: "link"`, `source_url` (the post URL as the platform shows it; FutureFlowAI derives `platform`), `title` (the hook or caption's first line, short), `account_handle` (without `@`), `posted_at` (ISO, if known), `body` (why it matters, a few lines), `skill`, `run_id`, `frame_id`.
 2. **Numbers** you have (views, likes, comments, shares, saves): `gimc.canvas_record_stats` on the card, with `measured_at` when the scraper says when.
 3. **Thumbnail as poster.** Take the thumbnail or cover URL from the scraper output (Apify `displayUrl`/`thumbnailUrl`, TikTok `cover`, YouTube `https://i.ytimg.com/vi/<id>/hqdefault.jpg`, or the page's `og:image`). Download it right away (platform image links expire), then upload it as the card's poster: `gimc.canvas_media_upload_url` with `item_id`, `role: "poster"`, `file_name: "poster.jpg"`, `mime`, `bytes`; PUT; `gimc.canvas_media_complete` with `role: "poster"`. Convert webp/avif you can't upload to jpeg first (`ffmpeg -i in.webp poster.jpg`).
 
@@ -95,7 +95,7 @@ In Cowork the sandbox only reaches allowed hosts. A PUT that fails with
 CONNECT tunnel failed, response 403
 ```
 
-means GIMC's storage host is not on the list yet. Then:
+means FutureFlowAI's storage host is not on the list yet. Then:
 
 1. Do not retry in a loop.
 2. Keep the card (it already has title and body); add the local file path to its body with `gimc.canvas_update_item` so the work is findable.
@@ -107,7 +107,7 @@ Other PUT failures (4xx from storage): request a new link once (it may have expi
 
 ## Rendering video in a sandbox
 
-First choice: let GIMC render it. `gimc.canvas_render_reel` renders in a VM in GIMC and puts the video card on the board (reel-builder, "Render in GIMC"); no Chrome, no ffmpeg, no upload. The rest of this section is for a local render. The reel renders with Hyperframes (`video-components`). It needs a headless Chrome and ffmpeg, and its composition has no network needs: GSAP, fonts and media are local files. `npx hyperframes@0.9.61 browser ensure` downloads Chrome, which Cowork may block; never ask the user to allow that download host. Use a browser that is already on the system:
+First choice: let FutureFlowAI render it. `gimc.canvas_render_reel` renders in a VM in FutureFlowAI and puts the video card on the board (reel-builder, "Render in FutureFlowAI"); no Chrome, no ffmpeg, no upload. The rest of this section is for a local render. The reel renders with Hyperframes (`video-components`). It needs a headless Chrome and ffmpeg, and its composition has no network needs: GSAP, fonts and media are local files. `npx hyperframes@0.9.61 browser ensure` downloads Chrome, which Cowork may block; never ask the user to allow that download host. Use a browser that is already on the system:
 
 ```sh
 # find one

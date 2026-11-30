@@ -28,46 +28,46 @@ drives the entire pipeline.
 ## The pipeline (what runs, in order)
 
 ```
-0. CONNECT     onboarding .......... one-time: GIMC (canvas, posting, reply campaigns), the Apify MCP
-                                      (teardown); the render runs in GIMC. Ask if missing.
+0. CONNECT     onboarding .......... one-time: FutureFlowAI (canvas, posting, reply campaigns), the Apify MCP
+                                      (teardown); the render runs in FutureFlowAI. Ask if missing.
 1. MEMORY      ai-brain ............. recall your voice + past winners (so it sounds like YOU)
 2. FIND+STUDY  Apify ............... tear a proven reel down frame-by-frame + transcript
 3. HOOK        viral-hook-writer .... 10 scroll-stopping hooks for the first 1–3s, ranked
 4. SCRIPT      reel-scripter ........ 30–45s ORIGINAL script table (mode A) — your words, the proven structure
 5. BUILD+RENDER reel-builder → gimc.canvas_render_reel (+ Seedance via Runway) . the REAL rendered mp4
 6. CAPTION     caption-and-hashtags . caption + tiered hashtags + a first comment built for saves
-7. SCHEDULE    content-planning ..... puts the reel in the GIMC content calendar; a person approves it
+7. SCHEDULE    content-planning ..... puts the reel in the FutureFlowAI content calendar; a person approves it
 8. LEADS       social-engagement .... keyword → reply + DM as a concept campaign; a person sets it live
 9. COMPOUND    ai-brain ............. save what worked back to memory → the next reel starts smarter
 ```
 
 **This runs for REAL by calling the tools directly — it is a harness, not a description.** The creative
 steps (3–6 script/hook/caption) are Claude; the execution steps use the underlying tools, no wrapper:
-- **Step 0 CONNECT (once, at onboarding):** check that **GIMC** is connected (see `gimc-canvas`), connect
-  the **Apify MCP** (reel teardown/scraping). The render runs in GIMC (`gimc.canvas_render_reel`); a local Hyperframes
+- **Step 0 CONNECT (once, at onboarding):** check that **FutureFlowAI** is connected (see `gimc-canvas`), connect
+  the **Apify MCP** (reel teardown/scraping). The render runs in FutureFlowAI (`gimc.canvas_render_reel`); a local Hyperframes
   render (Node 22+, ffmpeg, Chrome) is only needed when the user wants it. If one is
   NOT connected, STOP and ASK the user to connect it — never search for or reuse a key.
 - **Step 2** uses **Apify** to actually tear down the model reel.
-- **Step 5** renders the real mp4 **in GIMC**: reel-builder sends a free composition (`index.html` + files, often
+- **Step 5** renders the real mp4 **in FutureFlowAI**: reel-builder sends a free composition (`index.html` + files, often
   built with the starter of [video-components](../video-components/SKILL.md)) to `gimc.canvas_render_reel` and follows `gimc.canvas_render_status` to
   done, which puts a new video card on the board (+ **Seedance via Runway** for acting beats), designed by
-  [motion-design](../motion-design/SKILL.md) — see [reel-builder](../reel-builder/SKILL.md) ("Render in GIMC").
-  A credits or limit message from GIMC goes to the user word for word; a local render only when the user asks for
+  [motion-design](../motion-design/SKILL.md) — see [reel-builder](../reel-builder/SKILL.md) ("Render in FutureFlowAI").
+  A credits or limit message from FutureFlowAI goes to the user word for word; a local render only when the user asks for
   it or the tool is not there, and you say so. Hyperframes needs no licence per render.
   Never call a reel done before the look loop of video-components §4: `inspect.mjs` at 0 errors, the three sheets
   looked at and described per beat, a fresh reviewer, and the sheet from the rendered mp4.
-  **Changes to a reel that is already in GIMC** (a render or a concept) go through the edit loop of reel-builder
+  **Changes to a reel that is already in FutureFlowAI** (a render or a concept) go through the edit loop of reel-builder
   ("Edit an existing reel"): `gimc.canvas_reel_read` → `gimc.canvas_reel_edit` with `expected_sha256` → look at the
   live preview on the concept → render. Every version stays; a big composition is built in parts on one concept.
   A local render is attached to its concept with `gimc.canvas_reel_attach_local`, so it stays editable.
-- **Step 7** uses **content-planning** to put the reel in the GIMC content calendar. You never publish
-  without a person's approval: the company's publish rule in GIMC decides who puts the post at the platform
+- **Step 7** uses **content-planning** to put the reel in the FutureFlowAI content calendar. You never publish
+  without a person's approval: the company's publish rule in FutureFlowAI decides who puts the post at the platform
   (see content-planning, "Approval").
-- **Step 8** saves the comment→DM rule as a **concept reply campaign** in GIMC (see "Put it on GIMC" and
-  **social-engagement**). A person checks it and sets it live; from then on GIMC answers every matching comment.
+- **Step 8** saves the comment→DM rule as a **concept reply campaign** in FutureFlowAI (see "Put it on FutureFlowAI" and
+  **social-engagement**). A person checks it and sets it live; from then on FutureFlowAI answers every matching comment.
 
 If a tool isn't connected, do the creative pipeline (script + plan) and tell the user exactly what to
-connect — GIMC, Apify, Hyperframes — to make it run end to end. Never fake a render, a post or a live campaign.
+connect — FutureFlowAI, Apify, Hyperframes — to make it run end to end. Never fake a render, a post or a live campaign.
 
 ## When to use
 You want the *whole* reel + lead loop, not one piece. Run this as your daily driver. For a single step,
@@ -95,26 +95,26 @@ CONTEXT
 - My @handle: [@you]   ·   My voice: [a line, or "use ai-brain"]   ·   CTA keyword: [e.g. GUIDE]
 
 PIPELINE
-0) CONNECT (once, onboarding): check GIMC (it also renders the reel) and connect the Apify MCP (teardown).
+0) CONNECT (once, onboarding): check FutureFlowAI (it also renders the reel) and connect the Apify MCP (teardown).
    IF ONE IS NOT CONNECTED, STOP AND ASK ME TO CONNECT IT and wait; never search for or reuse a key.
 0.5) ai-brain: recall my voice + past winners (if connected).
 1) FIND+STUDY: use Apify to tear down the model URL (or your suggested pick) → hook, beats, pacing, visuals.
 2) viral-hook-writer: 10 hooks, ranked; I'll pick one (or you pick the strongest).
 3) reel-scripter (mode A): a 30–45s ORIGINAL script table in MY voice on that structure (never a copy),
    script-check at 0 errors. reel-builder takes its spoken lines unchanged.
-4) reel-builder (+ Seedance via Runway): actually RENDER the reel in GIMC (gimc.canvas_render_reel, follow
+4) reel-builder (+ Seedance via Runway): actually RENDER the reel in FutureFlowAI (gimc.canvas_render_reel, follow
    gimc.canvas_render_status to done) → a video card with a real mp4 and the on-screen comment-CTA card.
    Run the look loop of video-components §4 first (inspect to 0 errors, look at the sheets,
    fresh reviewer). Show me the beat table + the rendered reel.
 5) caption-and-hashtags: caption + tiered hashtags + first comment, with my CTA keyword.
-6) SCHEDULE: content-planning puts the reel in the GIMC content calendar on the date I pick. A person
-   approves it in GIMC; you never publish yourself.
-7) LEADS: save my CTA keyword as a concept reply campaign in GIMC (link-free public reply + DM with the
+6) SCHEDULE: content-planning puts the reel in the FutureFlowAI content calendar on the date I pick. A person
+   approves it in FutureFlowAI; you never publish yourself.
+7) LEADS: save my CTA keyword as a concept reply campaign in FutureFlowAI (link-free public reply + DM with the
    resource). Tell me it waits for a person to set it live.
 8) ai-brain: save the winning hook/format back to memory.
 
 If a tool isn't connected, do steps 1–5 as the creative pipeline and tell me exactly what to connect
-(GIMC, Apify, Hyperframes) to make it run end to end — never fake the render, the post or a live campaign.
+(FutureFlowAI, Apify, Hyperframes) to make it run end to end — never fake the render, the post or a live campaign.
 
 RULES
 - Model the FORMAT, never the words — original script in my voice (copies get buried by IG Originality).
@@ -138,17 +138,17 @@ that sounds like you.
 ## Honesty (non-negotiable)
 - **Original only.** Model the technique; write your own words. Re-uploads/copies get reach-suppressed.
 - **The CTA must be real.** If the reel says "comment GUIDE and I'll send it," the DM must actually send it
-  (the reply campaign in GIMC sends it; see [social-engagement](../social-engagement/SKILL.md)).
+  (the reply campaign in FutureFlowAI sends it; see [social-engagement](../social-engagement/SKILL.md)).
 - **No links in public replies** — resource goes in the DM.
 
-## Put it on GIMC
+## Put it on FutureFlowAI
 
-When the work above is done, put the result on the GIMC canvas. Follow the `gimc-canvas` skill for how.
+When the work above is done, put the result on the FutureFlowAI canvas. Follow the `gimc-canvas` skill for how.
 
 - Create the card(s) with kind `video` in frame "Eindvideo", with `skill: "content-factory"` and the `run_id` of this run.
 - If this work came from a card on the board, draw a line with relation `derived` from that source card to the new card(s).
 - The result has media (video): upload it as described in `gimc-canvas` (media) and attach it to the card.
-- Comment keyword → reply or DM runs in GIMC, never in an outside tool (no ManyChat, no comment monitor, cron, GitHub Action or `auto_responses.json`): save the rule as a concept with `gimc.social_save_reply_campaign` (keywords, link-free public reply, DM). Before the post is published, pass `item_id` (the post card) and `platform`; GIMC hangs it on the post once it is live and tells a person, who sets it live. On a published post pass `account_id` and `platform_post_id`.
+- Comment keyword → reply or DM runs in FutureFlowAI, never in an outside tool (no ManyChat, no comment monitor, cron, GitHub Action or `auto_responses.json`): save the rule as a concept with `gimc.social_save_reply_campaign` (keywords, link-free public reply, DM). Before the post is published, pass `item_id` (the post card) and `platform`; FutureFlowAI hangs it on the post once it is live and tells a person, who sets it live. On a published post pass `account_id` and `platform_post_id`.
 
   ```js
   async () => {
@@ -161,7 +161,7 @@ When the work above is done, put the result on the GIMC canvas. Follow the `gimc
   ```
 
 - Then close in the chat with 1–3 sentences: what is ready, on which board or card, the link (`app_url` from the answer) and what the user can do now. Don't repeat in the chat what is on the canvas (no card texts, no list of titles), unless the user asks for the text there.
-- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, GIMC data or a source you name; anything else is marked "aanname" on the card.
+- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, FutureFlowAI data or a source you name; anything else is marked "aanname" on the card.
 - In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `gimc-canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `gimc-canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`gimc-canvas` §4).
 
 ```js

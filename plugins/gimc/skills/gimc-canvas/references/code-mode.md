@@ -1,6 +1,6 @@
-# Calling GIMC in code (gimc_search and gimc_execute)
+# Calling FutureFlowAI in code (gimc_search and gimc_execute)
 
-GIMC has two tools for all of its work, plus `plugin_info`:
+FutureFlowAI has two tools for all of its work, plus `plugin_info`:
 
 - **`gimc_search`** — find tools. Your code gets `ctx.catalog`: one entry per tool you may use, with `name`,
   `namespace` (`canvas`, `social`, `ads`, `messaging`, `calendar`, `sequences`), `description`, `readOnly`,

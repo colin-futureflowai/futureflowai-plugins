@@ -1,8 +1,8 @@
-# GIMC
+# FutureFlowAI
 
-GIMC is a plugin that brings 54 content skills (hooks, reels, carousels, captions, research and more) and
-GIMC's own skills together with a connection to your GIMC workspace. When you ask for it, a skill puts its
-result as a card on your GIMC canvas, so the whole content process stays in one place. Version 1.21.0.
+FutureFlowAI is a plugin that brings 54 content skills (hooks, reels, carousels, captions, research and more) and
+FutureFlowAI's own skills together with a connection to your FutureFlowAI workspace. When you ask for it, a skill puts its
+result as a card on your FutureFlowAI canvas, so the whole content process stays in one place. Version 1.22.0.
 
 ## Skills at a glance
 
@@ -19,8 +19,8 @@ result as a card on your GIMC canvas, so the whole content process stays in one 
 
 ## What this plugin connects to
 
-- **GIMC (MCP server)**: `https://gimc-app.vercel.app/api/mcp`. The `gimc-canvas` skill uses it to read your canvas boards and to
-  create cards, lines and media on them. You sign in with your own GIMC account the first time; nothing is
+- **FutureFlowAI (MCP server)**: `https://app.futureflowai.app/api/mcp`. The `gimc-canvas` skill uses it to read your canvas boards and to
+  create cards, lines and media on them. You sign in with your own FutureFlowAI account the first time; nothing is
   sent before you sign in. The plugin only sends what you ask a skill to put on the canvas: the card text, and media you
   choose to attach. It does not collect anything else and has no analytics of its own.
 - **Skills never put anything on the canvas without a request.** The canvas never blocks a skill: without a connection the
@@ -33,7 +33,7 @@ them and ask for that step, and they stop and ask you first if a connection is m
 
 - Apify, for tearing down and scraping reels and posts (`content-factory`, `reel-analyzer`).
 - Composio, as an Instagram connector to read your own posts, comments and insights (`content-research`,
-  `analytics-readout`, `content-audit`). Posting and reply campaigns go through GIMC.
+  `analytics-readout`, `content-audit`). Posting and reply campaigns go through FutureFlowAI.
 - Runway (Seedance image-to-video) for acting beats in a reel, billed in your own Runway credits (`reel-builder`).
 - Hyperframes (Apache-2.0, pinned at 0.9.61), Chrome and ffmpeg, which run on your own machine to render video
   (`video-components`). Hyperframes needs no licence per render; its animation library GSAP falls under
@@ -45,5 +45,5 @@ Review the permissions each of these services asks for. This plugin never stores
 
 ## License
 
-MIT. The content skills are the unchanged originals by Ootto with a "Put it on GIMC" section appended; see
-`LICENSE` and `NOTICE`. The `brandbook` and `gimc-canvas` skills are made by GIMC.
+MIT. The content skills are the unchanged originals by Ootto with a "Put it on FutureFlowAI" section appended; see
+`LICENSE` and `NOTICE`. The `brandbook` and `gimc-canvas` skills are made by FutureFlowAI.

@@ -10,7 +10,7 @@ user-invokable: true
 argument-hint: "[an idea or topic to script, or a script / transcript to review]"
 license: MIT
 metadata:
-  author: GIMC
+  author: FutureFlowAI
   version: "2.0.0"
   category: content
 ---
@@ -55,7 +55,7 @@ Two rules in both modes:
 ## Mode B — Review and improve
 
 1. **Read the script** as given: text, a script table, or a transcript of the video or voice-over. With word timings
-   (e.g. GIMC captions `{ text, startMs, endMs }`), pass them to script-check for the real pace.
+   (e.g. FutureFlowAI captions `{ text, startMs, endMs }`), pass them to script-check for the real pace.
 2. **Run script-check** and judge each principle against the script.
 3. **Scorecard**, one row per principle: `principle | ok / weak / missing | the line from the script that shows it |
    what to change`. Quote the actual line; don't score what you can't point at.
@@ -96,15 +96,15 @@ A clean run means nothing is plainly wrong; contrast, emotion and energy you jud
 **Next:** [reel-builder](../reel-builder/SKILL.md) (build and render) ·
 [caption-and-hashtags](../caption-and-hashtags/SKILL.md) (the post).
 
-## Put it on GIMC
+## Put it on FutureFlowAI
 
-When the work above is done, put the result on the GIMC canvas. Follow the `gimc-canvas` skill for how.
+When the work above is done, put the result on the FutureFlowAI canvas. Follow the `gimc-canvas` skill for how.
 
 - Create the card(s) with kind `script` in frame "Script", with `skill: "reel-scripter"` and the `run_id` of this run.
 - If this work came from a card on the board, draw a line with relation `derived` from that source card to the new card(s).
 - The script card holds the script table, the full script and the delivery notes. Review and improve (mode B): in the same frame one `analysis` card with the scorecard and the improvements (`old → new + why`), and the rewrite as a `script` card with a `variant` line from the original script card (when the original is on the board, else put it as a `script` card first).
 - Then close in the chat with 1–3 sentences: what is ready, on which board or card, the link (`app_url` from the answer) and what the user can do now. Don't repeat in the chat what is on the canvas (no card texts, no list of titles), unless the user asks for the text there.
-- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, GIMC data or a source you name; anything else is marked "aanname" on the card.
+- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, FutureFlowAI data or a source you name; anything else is marked "aanname" on the card.
 - In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `gimc-canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `gimc-canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`gimc-canvas` §4).
 
 ```js

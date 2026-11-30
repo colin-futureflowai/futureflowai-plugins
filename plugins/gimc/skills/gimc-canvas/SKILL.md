@@ -1,13 +1,13 @@
 ---
 name: gimc-canvas
-description: The GIMC hub. How to put work on the GIMC canvas (boards, frames, cards, arrows, run_id and skill, media, notes and tasks) and which GIMC skill takes the next step. Use when a skill says "Put it on GIMC" or "follow gimc-canvas", or the user says "put it on GIMC", "zet het op het canvas", "op het bord", "zet deze kaart", "maak het bord netjes", "zet de afbeelding op het canvas", "pak mijn notities op", "pak mijn opdrachten op", or asks why the canvas or an upload failed.
+description: The FutureFlowAI hub. How to put work on the FutureFlowAI canvas (boards, frames, cards, arrows, run_id and skill, media, notes and tasks) and which FutureFlowAI skill takes the next step. Use when a skill says "Put it on FutureFlowAI" or "follow gimc-canvas", or the user says "put it on FutureFlowAI", "zet het op het canvas", "op het bord", "zet deze kaart", "maak het bord netjes", "zet de afbeelding op het canvas", "pak mijn notities op", "pak mijn opdrachten op", or asks why the canvas or an upload failed.
 ---
 
-# GIMC canvas
+# FutureFlowAI canvas
 
-This is plugin version 1.21.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the GIMC download).
+This is plugin version 1.22.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the FutureFlowAI download).
 
-The GIMC canvas (`/marketing/canvas`) is the user's content board. People watch it while you work: make it read like the story of the run.
+The FutureFlowAI canvas (`/marketing/canvas`) is the user's content board. People watch it while you work: make it read like the story of the run.
 
 Hard rules — they apply to every section below:
 
@@ -15,9 +15,9 @@ Hard rules — they apply to every section below:
 2. **Work together, never overwrite blindly.** You may change, move or archive any card, also a person's. Read it right before, send `expected_updated_at`, and keep what the person wrote.
 3. **Never lose anything.** Text changes keep the old version; archive only what is truly wrong or what the user asks for.
 4. **Every card you make carries `skill` and `run_id`.** `skill` is the exact name of the skill or tool that made the card; your own glue cards (a brief, a choice note) use `gimc-canvas`.
-5. **Read errors.** GIMC errors are short Dutch sentences that name the cause. Fix what they name; don't guess around them.
+5. **Read errors.** FutureFlowAI errors are short Dutch sentences that name the cause. Fix what they name; don't guess around them.
 
-**Calling GIMC.** Each `gimc.<tool>(…)` below runs inside `gimc_execute` (signatures: `gimc_search`). One step = one execute; return only ids and counts. A refusal is an exception (`message`, `status`). Every answer carries `org_id`: pass it on every next `gimc_execute`. Ready code: `ctx.recipes`; examples: [references/code-mode.md](references/code-mode.md).
+**Calling FutureFlowAI.** Each `gimc.<tool>(…)` below runs inside `gimc_execute` (signatures: `gimc_search`). One step = one execute; return only ids and counts. A refusal is an exception (`message`, `status`). Every answer carries `org_id`: pass it on every next `gimc_execute`. Ready code: `ctx.recipes`; examples: [references/code-mode.md](references/code-mode.md).
 
 References — open the one you need:
 
@@ -25,13 +25,13 @@ References — open the one you need:
 - [references/media.md](references/media.md) — uploads, posters, carousels, Cowork network and render workarounds.
 - [references/folders.md](references/folders.md) — matching folder names, creating a folder, writing the folder note.
 - [references/notes-and-tasks.md](references/notes-and-tasks.md) — the inbox, notes, tasks, replies, changing a person's card.
-- [references/scheduling.md](references/scheduling.md) — the GIMC content calendar.
+- [references/scheduling.md](references/scheduling.md) — the FutureFlowAI content calendar.
 
 ## 1. Check the connection
 
-Look for a tool whose name ends in `gimc_execute`; the prefix differs per app. None: GIMC is not connected: do the content work anyway, then say once per conversation how to connect:
+Look for a tool whose name ends in `gimc_execute`; the prefix differs per app. None: FutureFlowAI is not connected: do the content work anyway, then say once per conversation how to connect:
 
-- **Cowork or claude.ai**: "To see this on your GIMC canvas, add GIMC once as a connector: claude.ai → Settings → Connectors → Add custom connector, URL `https://gimc-app.vercel.app/api/mcp`, then sign in ("Log nu in"). Then ask me again to put it on GIMC."
+- **Cowork or claude.ai**: "To see this on your FutureFlowAI canvas, add FutureFlowAI once as a connector: claude.ai → Settings → Connectors → Add custom connector, URL `https://app.futureflowai.app/api/mcp`, then sign in ("Log nu in"). Then ask me again to put it on FutureFlowAI."
 - **Claude Code**: "Run `/mcp`, pick `gimc` and choose Authenticate; then ask me again."
 
 No rights or an expired token: say so and continue without the canvas.
@@ -40,7 +40,7 @@ No rights or an expired token: say so and continue without the canvas.
 
 The **first** canvas call of a conversation is `gimc.canvas_get_context` (with `folder_id` or `board_id` when you know one, otherwise `workspace` and `folder` by name when the user named them, and `include_inbox: true`). One answer gives workspace, folder notes up the chain, brand, boards and subfolders, and with `board_id` the board overview and inbox.
 
-- `choose_workspace: true` with a list `workspaces`: that is the answer, not a failure. Use the one the user named and say which; otherwise ask **once per conversation**. Then pass that `org_id` in **every** GIMC call, including uploads, plans and links.
+- `choose_workspace: true` with a list `workspaces`: that is the answer, not a failure. Use the one the user named and say which; otherwise ask **once per conversation**. Then pass that `org_id` in **every** FutureFlowAI call, including uploads, plans and links.
 - "Geen bedrijf gekoppeld": the account has no workspace. Say so in one sentence and skip the canvas.
 
 ## 3. Pick the folder and board — once per run
@@ -83,17 +83,17 @@ The board reads left to right like the run: one frame per step, its cards in a g
 
 **First card within the first minute.** Before you start the actual work, create the board's first frame ("1 · Brief") with a brief or plan card (what you will make, for whom, the steps) in one `gimc.canvas_create_items` call. Do it in a short or "test" run too. Then each step goes on the board when done. Never save all cards for the end: people watch the board.
 
-**Frames.** The board overview gives `next_free` and every frame with a `free_spot`. Each step gets a frame (kind `frame`) titled with the frame name from the skill's "Put it on GIMC" section, numbered in a run ("1 · Brief", "2 · Hooks"), with the run's `run_id` and the step's `skill`. Reuse a frame with that title in the run (`frame_id`); otherwise the first frame at `next_free` and every next one 260 px to the right; GIMC fits frames to their cards; tidy-board principles: [layout.md](references/layout.md).
+**Frames.** The board overview gives `next_free` and every frame with a `free_spot`. Each step gets a frame (kind `frame`) titled with the frame name from the skill's "Put it on FutureFlowAI" section, numbered in a run ("1 · Brief", "2 · Hooks"), with the run's `run_id` and the step's `skill`. Reuse a frame with that title in the run (`frame_id`); otherwise the first frame at `next_free` and every next one 260 px to the right; FutureFlowAI fits frames to their cards; tidy-board principles: [layout.md](references/layout.md).
 
-**Cards.** Create them with `frame_id` and no x/y: GIMC finds a free spot and nothing overlaps.
+**Cards.** Create them with `frame_id` and no x/y: FutureFlowAI finds a free spot and nothing overlaps.
 
-- Kind, frame and relation come from the skill's "Put it on GIMC" section. Kinds are exactly: `video`, `image`, `carousel`, `note`, `hook`, `script`, `analysis`, `idea`, `link`, `doc`, `frame`, `html` (a self-contained page, made only with `gimc.canvas_create_html_card` or a plan step; the board shows it without scripts, so scripts only enrich). **Building** an email, carousel, post or story: one `gimc.canvas_create_build` call, see `canvas-builds`.
+- Kind, frame and relation come from the skill's "Put it on FutureFlowAI" section. Kinds are exactly: `video`, `image`, `carousel`, `note`, `hook`, `script`, `analysis`, `idea`, `link`, `doc`, `frame`, `html` (a self-contained page, made only with `gimc.canvas_create_html_card` or a plan step; the board shows it without scripts, so scripts only enrich). **Building** an email, carousel, post or story: one `gimc.canvas_create_build` call, see `canvas-builds`.
 - **Title** short and specific (max ~80 characters). **Body** the full result in Markdown, in the user's language, usable without the chat.
 - Alternatives: one card each. A choice: a `note` "Keuze: Hook B".
 
 **One call per step.** Make one `gimc.canvas_create_items` call per step: frame, cards and links together (frames first; refs only for items in this call, ids for existing ones). Never in parallel.
 
-**Many cards at once: `gimc.canvas_apply_plan`.** A whole board in one go (a brandbook, frames with HTML cards) is one plan, played live; big plans in parts; check HTML cards only through GIMC's render (`render: true`), never with a local browser or screenshots ([layout.md](references/layout.md), "Plans"). Roep GIMC nooit aan buiten de GIMC-tools (geen curl, scripts of tokens).
+**Many cards at once: `gimc.canvas_apply_plan`.** A whole board in one go (a brandbook, frames with HTML cards) is one plan, played live; big plans in parts; check HTML cards only through FutureFlowAI's render (`render: true`), never with a local browser or screenshots ([layout.md](references/layout.md), "Plans"). Roep FutureFlowAI nooit aan buiten de FutureFlowAI-tools (geen curl, scripts of tokens).
 
 **Lines.** Lineage (card → card): the skill's relation, from the source card to the new card, no cycles. Arrows (frame → frame): relation `arrow`, a label of at most four words ("brief → hooks"), only between neighbouring frames. Both via `links` in `gimc.canvas_create_items` or `gimc.canvas_link_items`.
 
@@ -125,7 +125,7 @@ A card is the anchor of a piece of content:
 | Boosts and ad budget | `social-ads` |
 | Comments, reply drafts, reply campaigns | `social-engagement` |
 
-Approval is a person's decision on the card, with a comment. You can ask for it, never give it. Whether a planned post goes to the platform is GIMC's call: the answer says `at_platform`; otherwise it waits in the calendar for a person.
+Approval is a person's decision on the card, with a comment. You can ask for it, never give it. Whether a planned post goes to the platform is FutureFlowAI's call: the answer says `at_platform`; otherwise it waits in the calendar for a person.
 
 ## 9. When you are done
 

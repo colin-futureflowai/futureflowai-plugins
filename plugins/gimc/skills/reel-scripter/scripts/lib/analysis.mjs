@@ -117,7 +117,7 @@ function normalizeBeat(beat) {
   }
 }
 
-/** Voice-over word timings ({ text, startMs, endMs }[], the shape of GIMC captions); null when it is not that. */
+/** Voice-over word timings ({ text, startMs, endMs }[], the shape of FutureFlowAI captions); null when it is not that. */
 export function parseWordTimings(data) {
   const list = Array.isArray(data) ? data : Array.isArray(data?.words) ? data.words : null
   if (!list?.length || !list.every((w) => typeof w?.text === 'string' && Number.isFinite(w.startMs) && Number.isFinite(w.endMs))) return null

@@ -1,9 +1,9 @@
 {
   "name": "gimc",
-  "version": "1.21.0",
-  "description": "Content skills that put their result on the GIMC canvas",
+  "version": "1.22.0",
+  "description": "Content skills that put their result on the FutureFlowAI canvas",
   "author": {
-    "name": "GIMC"
+    "name": "FutureFlowAI"
   },
   "license": "MIT"
 }

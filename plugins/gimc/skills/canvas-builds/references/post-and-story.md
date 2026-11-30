@@ -3,7 +3,7 @@
 ## Post
 
 A post is what the content calendar schedules: always `platform` and `caption`, optionally one image (a slide that
-GIMC renders to PNG, 4:5 = 1080×1350 by default or 1:1 = 1080×1080). The calendar reads `data.platform` and
+FutureFlowAI renders to PNG, 4:5 = 1080×1350 by default or 1:1 = 1080×1080). The calendar reads `data.platform` and
 `data.caption` from the card, and the image from its media. A text-only post (common on LinkedIn and X) has no
 `slides`.
 

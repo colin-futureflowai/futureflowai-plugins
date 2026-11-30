@@ -1,4 +1,4 @@
-/* GIMC designsysteem — reference only. GIMC puts this stylesheet into every card made with base: "designsysteem"
+/* FutureFlowAI designsysteem — reference only. FutureFlowAI puts this stylesheet into every card made with base: "designsysteem"
    (right after the brand layer). Never copy it into a card: use its classes and write only the card's own rules. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}

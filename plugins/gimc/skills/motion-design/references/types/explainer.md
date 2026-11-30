@@ -1,4 +1,4 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes/references/types/explainer.md`), Apache-2.0. GIMC-specific rules (brand, safe zones, captions on the voiceover, CTA keyword) are in motion-design/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes/references/types/explainer.md`), Apache-2.0. FutureFlowAI-specific rules (brand, safe zones, captions on the voiceover, CTA keyword) are in motion-design/SKILL.md and win where they differ.
 
 # Explainers, tutorials and "how it works"
 

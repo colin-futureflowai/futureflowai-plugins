@@ -1,7 +1,7 @@
 ---
 name: content-planning
 description: >
-  Puts posts into the GIMC content calendar and follows them to the platform: schedules canvas cards
+  Puts posts into the FutureFlowAI content calendar and follows them to the platform: schedules canvas cards
   on dates and platforms, moves or cancels them, and reads what is planned and what went live. Use
   when the user says "plan these posts", "schedule this", "zet het in de contentkalender",
   "inplannen", "plan in voor donderdag", "klaar zetten", "verzet de post", "wat staat er gepland", or
@@ -10,13 +10,13 @@ user-invokable: true
 argument-hint: "[which cards or board, and when]"
 ---
 
-# Content planning in GIMC
+# Content planning in FutureFlowAI
 
-You put dated posts into the GIMC content calendar and follow them to the platform. The user sees them at
+You put dated posts into the FutureFlowAI content calendar and follow them to the platform. The user sees them at
 `/marketing/kalender` (month, week, filter per platform, drag to move) and as a layer in their agenda. Follow
 `gimc-canvas` for the board itself; the short calendar rules are in its reference `references/scheduling.md`.
 
-> **GIMC tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
+> **FutureFlowAI tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
 > `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
 
 **Be honest about posting.** A post goes to the platform only when the company connected an account for every chosen
@@ -80,7 +80,7 @@ for approval, never give it.
 
 - The cards are not approved (or stale) and the rule is `approved` or `approval_required`: call
   `gimc.canvas_request_review` with their `item_ids` and a one-line `comment` (what, where, when), then schedule them
-  anyway. They wait in the calendar; tell the user that GIMC puts them at the platform itself the moment someone
+  anyway. They wait in the calendar; tell the user that FutureFlowAI puts them at the platform itself the moment someone
   approves the card. That step is not yours: never wait, poll or set a timer for the approval.
 - Under `human` you schedule and a person takes it from there; no need to ask for approval unless the user wants it.
 - **"Klaar om in te plannen" means: ask for approval.** When a card is ready (the user says "zet klaar", or you
@@ -93,8 +93,8 @@ card titles, evaluation and analysis cards that name the number, arrow labels an
 first and move cards or frames last: a move gives a card a new version, so an update with the version you read before
 it fails with 409. Then `gimc.canvas_list_items` on the board and check that no old number is left.
 
-**Comment keyword → DM.** A post with a "comment WORD" CTA gets its reply campaign in GIMC before it is published:
-`gimc.social_save_reply_campaign` with `item_id` (the card) and `platform`. GIMC hangs it on the post once it is live and
+**Comment keyword → DM.** A post with a "comment WORD" CTA gets its reply campaign in FutureFlowAI before it is published:
+`gimc.social_save_reply_campaign` with `item_id` (the card) and `platform`. FutureFlowAI hangs it on the post once it is live and
 tells a person, who sets it live. Never an outside tool for this.
 
 ## 3. Pick the times
@@ -106,7 +106,7 @@ tells a person, who sets it live. Never an outside tool for this.
   otherwise; default posting time 10:00, or the times `best-time-scheduler` gave.
 - Check what is already planned first: `gimc.canvas_list_schedule` with `from`/`to` for that week, and avoid two posts on
   the same platform at the same hour. Titles are not unique (other boards can hold a card with the same title): a
-  planning belongs to this card only when its `item_id` is the card's id. GIMC itself refuses a second planning of the
+  planning belongs to this card only when its `item_id` is the card's id. FutureFlowAI itself refuses a second planning of the
   same card, so never cancel a planning to remove a "duplicate"; cancel only when the user asks.
 
 ## 4. Schedule
@@ -126,9 +126,9 @@ async () => {
 - `platforms` may be left out when the card has a platform; otherwise give it (`instagram`, `linkedin`, `facebook`,
   `tiktok`, `x`, `youtube`).
 - Card titles name the subject, with an optional number: `#2 · Walmart laat AI inkopen`. Never a day, date or time in
-  a card title (not `#2 · ma 9 nov 19:00 · …`): GIMC shows the moment next to the title everywhere, and a date in the
+  a card title (not `#2 · ma 9 nov 19:00 · …`): FutureFlowAI shows the moment next to the title everywhere, and a date in the
   title is wrong as soon as the post moves. Rename such cards before scheduling them.
-- No `caption`: GIMC takes `data.caption` of each card, exactly what was approved. A card without it goes without
+- No `caption`: FutureFlowAI takes `data.caption` of each card, exactly what was approved. A card without it goes without
   text, so write it on the card first. Another caption: change the card and ask for approval again.
 - An error names the post (`posts.1: …`) and the cause. A card that is already scheduled: use
   `gimc.canvas_reschedule_post` with the `schedule_id` from the error instead.
@@ -137,7 +137,7 @@ async () => {
 
 Choose the post settings with the user before scheduling, and pass them as `options` per post in
 `gimc.canvas_schedule_posts` (or later on the planning: `gimc.canvas_reschedule_post` with only `schedule_id`, `options` and the
-`updated_at` from `gimc.canvas_list_schedule` as `expected_updated_at`). GIMC checks every field and says per field why
+`updated_at` from `gimc.canvas_list_schedule` as `expected_updated_at`). FutureFlowAI checks every field and says per field why
 something does not fit; `options` replaces the whole object, so send all settings you want to keep.
 
 ```json
@@ -168,17 +168,17 @@ something does not fit; `options` replaces the whole object, so send all setting
 1. Find tracks with `gimc.social_search_audio`: trending without `q`, or by mood, genre or artist with `q`. An error that the
    account must be connected via Facebook: tell the user in one sentence (Socials → Accounts) and skip music.
 2. Recommend 2–3 tracks with one reason each (fits the mood, trending now, length fits the reel). Never store or paste
-   `preview_url`: it expires; the user can listen in GIMC.
+   `preview_url`: it expires; the user can listen in FutureFlowAI.
 3. Put the choice on the post as `options.instagram.audio`: `{ "audioId": "…", "title": "…", "artist": "…",
    "audioVolume": 80, "videoVolume": 30 }` (lower `videoVolume` when the reel has its own voice-over, raise it otherwise).
    Not scheduled yet: put it in `options` of `gimc.canvas_schedule_posts`; scheduled: `gimc.canvas_reschedule_post` with
    `options` (all settings, they replace the old ones).
 4. A person confirms the scheduling. Music works only on a Reel, and a track can disappear from the catalogue before
-   the post goes out: GIMC then holds the post and says why.
+   the post goes out: FutureFlowAI then holds the post and says why.
 
-## 5. Approved later: GIMC puts it at the platform
+## 5. Approved later: FutureFlowAI puts it at the platform
 
-Approving a card puts its waiting plannings at the platform within seconds; GIMC does that itself, so there is nothing
+Approving a card puts its waiting plannings at the platform within seconds; FutureFlowAI does that itself, so there is nothing
 to do and nothing to wait for. Only when the inbox (`gimc.canvas_inbox`, or `include_inbox` in the context call) lists a
 card under `reviews` as approved, or the user says a card is approved, and its planning is still not at the platform
 (`publication.schedule.at_platform` is false on `gimc.canvas_get_item`), read its `publish_note`: it says why and who
@@ -190,7 +190,7 @@ the inbox (instruction "Wijziging gevraagd: …"): `gimc.canvas_claim_task` (tak
 as asked, `gimc.canvas_complete_task`, then `gimc.canvas_request_review` again. Approving cancels open change tasks. Asking a
 change (or withdrawing approval) takes a post that was already at the platform back to waiting; the next approval
 sends the new version. If the planning still shows `at_platform: true` with `publish_note` "Staat al bij het
-platform…", GIMC could not take it back: tell the user to cancel or move it first, or the old post goes live.
+platform…", FutureFlowAI could not take it back: tell the user to cancel or move it first, or the old post goes live.
 
 ## 6. Move, cancel, follow
 
@@ -209,4 +209,4 @@ Call `gimc.canvas_list_schedule` for the window you planned and tell the user in
 title, and per post whether it is at the platform or waiting (and for what: approval, a person, a connection). Add that
 they can see and drag everything in the content calendar.
 
-If a GIMC tool fails, say what failed in one sentence and still give the user the plan as a list.
+If a FutureFlowAI tool fails, say what failed in one sentence and still give the user the plan as a list.

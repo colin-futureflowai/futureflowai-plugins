@@ -2,7 +2,7 @@
 name: reel-builder
 description: >
   Builds a finished reel from a reel-scripter script table and the structure to model: on-screen text, the
-  scene and pacing per beat, the caption, and the render (in GIMC with Hyperframes, or Seedance).
+  scene and pacing per beat, the caption, and the render (in FutureFlowAI with Hyperframes, or Seedance).
   The build step of content-factory. Use when the user hands over a reel-analyzer teardown or a beat
   outline and says "build the reel", "turn this teardown into a reel", "write the full reel" or
   "script and storyboard this". For a whole reel from only a topic, use content-factory.
@@ -70,8 +70,8 @@ actually gets watched. Use a **hybrid engine**, matched to the beat:
   Generate a conditioning still of the character/scene, then i2v it so the subject genuinely MOVES and
   performs. Cost ≈ $6–12 per reel in Runway credits — use it only where real acting matters, and confirm with the user first.
 - **Hook, chapter, text, payoff, CTA beats → Hyperframes code-render** (HTML + a GSAP timeline) with
-  [video-components](../video-components/SKILL.md): ready components in the brand from GIMC, inside the
-  platform's safe area. Fast, on-theme and without a licence fee per render. In GIMC the render runs in GIMC
+  [video-components](../video-components/SKILL.md): ready components in the brand from FutureFlowAI, inside the
+  platform's safe area. Fast, on-theme and without a licence fee per render. In FutureFlowAI the render runs in FutureFlowAI
   itself (next section); the pinned CLI (`npx hyperframes@0.9.61 render`, see that skill) is the local route.
   This can carry a whole reel on its own, and is the text scaffolding of a reel with Seedance beats.
 - **How it looks and moves** (storyboard, scene types, type sizes, reading time, contrast, captions, easing, safe
@@ -79,9 +79,9 @@ actually gets watched. Use a **hybrid engine**, matched to the beat:
   [storyboard.md](../motion-design/references/storyboard.md), and the build table becomes `props.json` of
   video-components one to one.
 
-### Render in GIMC (the default when GIMC is connected)
+### Render in FutureFlowAI (the default when FutureFlowAI is connected)
 
-When the build table is done, GIMC renders the reel: `gimc.canvas_render_reel` turns a **composition** into an mp4 and
+When the build table is done, FutureFlowAI renders the reel: `gimc.canvas_render_reel` turns a **composition** into an mp4 and
 a poster in a VM and puts them on a **new video card** on the board. Nothing to install, nothing to upload but media.
 
 1. **Make the composition.** A composition is a folder with `index.html`: a Hyperframes composition (a root with
@@ -90,18 +90,18 @@ a poster in a VM and puts them on a **new video card** on the board. Nothing to 
    `node build.mjs`, and send `index.html` plus the symbol files it uses. Hand-written HTML works just as well; the
    starter's components are building blocks, not a must. Details and the exact shape:
    video-components `assets/starter/examples/README.md`.
-   - **Brand:** link `brand/brand.css` (GIMC writes it next to the composition: the brand's letters as `@font-face`
+   - **Brand:** link `brand/brand.css` (FutureFlowAI writes it next to the composition: the brand's letters as `@font-face`
      and `--brand-color-*`, `--brand-font-*`). With the starter set `theme.css` to `brand/brand.css` and name the
      brand fonts with `files: []`. A brand without letters fails the render: set them first with `brandbook`.
-     GSAP is at `vendor/gsap.min.js` (and `gimc/gsap.min.js`); `brand/`, `vendor/` and `gimc/` are GIMC's.
+     GSAP is at `vendor/gsap.min.js` (and `gimc/gsap.min.js`); `brand/`, `vendor/` and `gimc/` are FutureFlowAI's.
    - **Media:** images and video are not sent as bytes: upload them as `gimc-canvas` (media) says and list them in
      `assets` as `{ "path": "assets/clip.mp4", "ref": { "item_id": "<card id>" } }`. **No URLs** anywhere.
    - **Size:** one `gimc_execute` takes at most 20,000 characters of code. A bigger composition goes in parts on one
      concept: `gimc.canvas_draft_reel` with the first part (`index.html` must be there), then
      `gimc.canvas_reel_edit` with `{ path, append }` per next part, each time with the `sha256` of the previous answer
      as `expected_sha256` (see "Edit an existing reel").
-2. **GIMC checks before it renders.** An external URL, a missing `index.html` or a bad path comes back at once as a
-   refusal with the file and line: nothing is rendered or charged. Then GIMC runs the starter's `inspect.mjs` on the
+2. **FutureFlowAI checks before it renders.** An external URL, a missing `index.html` or a bad path comes back at once as a
+   refusal with the file and line: nothing is rendered or charged. Then FutureFlowAI runs the starter's `inspect.mjs` on the
    result: text outside the safe area or the frame, text over other elements, a font that is not the brand's, a
    missing file, no timeline or over 60 s makes the render `failed` with one line per moment ("beat 2 (text)
    0:02.5: …"). Fix that and render again; the VM time of the check is charged.
@@ -166,9 +166,9 @@ back. Make a new composition that uses that video as an asset (`{ path: 'assets/
 '<video card>' } }`) with text, captions or a CTA over it, and put it on the canvas as a concept with
 `source_item_id` = the video card.
 
-### Local render (only when the user asks, or GIMC cannot render)
+### Local render (only when the user asks, or FutureFlowAI cannot render)
 
-Render with video-components §5 on the user's machine, and still put it in GIMC so the reel stays editable in the
+Render with video-components §5 on the user's machine, and still put it in FutureFlowAI so the reel stays editable in the
 cloud: (1) `gimc.canvas_draft_reel` with the exact composition you rendered (or the concept you edited), (2)
 `gimc.canvas_media_upload_url` with `item_id` = the concept's card for the mp4 and again with `role: 'poster'` for
 the poster PNG, PUT both, (3) `gimc.canvas_reel_attach_local({ org_id, draft_id, expected_sha256, video_path,
@@ -189,8 +189,8 @@ and no credits are used. Say which route you took.
    the platform's danger zones.
 5. **Close on an on-screen CTA card, tied to the comment system.** End with a themed "Comment [KEYWORD] and
    I'll DM you [the thing]" card (an IG-composer graphic that types the keyword) — use the SAME keyword the
-   caption uses and that the reply campaign in GIMC listens for, so comment → DM → lead actually fires. Save
-   the campaign as a concept BEFORE the post goes out (see "Put it on GIMC" and
+   caption uses and that the reply campaign in FutureFlowAI listens for, so comment → DM → lead actually fires. Save
+   the campaign as a concept BEFORE the post goes out (see "Put it on FutureFlowAI" and
    [social-engagement](../social-engagement/SKILL.md)); a person sets it live. Honest only: never promise a DM
    that no live campaign will send.
 6. **No fabricated numbers.** If a metric can't be verified, don't put it on screen.
@@ -207,14 +207,14 @@ the filesystem for a key or read another product's `.env` — if you don't have 
 
 **Honesty:** only promise a CTA you can deliver (if "comment WORD → I'll DM it", actually send it).
 
-## Put it on GIMC
+## Put it on FutureFlowAI
 
-When the work above is done, put the result on the GIMC canvas. Follow the `gimc-canvas` skill for how.
+When the work above is done, put the result on the FutureFlowAI canvas. Follow the `gimc-canvas` skill for how.
 
 - Create the card(s) with kind `video` in frame "Eindvideo", with `skill: "reel-builder"` and the `run_id` of this run.
 - If this work came from a card on the board, draw a line with relation `structure_clone` from that source card to the new card(s).
 - The result has media (video): upload it as described in `gimc-canvas` (media) and attach it to the card.
-- Music for an Instagram Reel comes from GIMC, never from an outside library: find tracks with `gimc.social_search_audio` (trending, or by mood with `q`), recommend 2–3 with a reason, and put the choice on the post as `options.instagram.audio` (`audioId`, `title`, `artist`, `audioVolume`, `videoVolume`) when scheduling with `content-planning`. Music works only on a Reel and needs an account connected via Facebook; never keep `preview_url`. A person confirms the scheduling.
+- Music for an Instagram Reel comes from FutureFlowAI, never from an outside library: find tracks with `gimc.social_search_audio` (trending, or by mood with `q`), recommend 2–3 with a reason, and put the choice on the post as `options.instagram.audio` (`audioId`, `title`, `artist`, `audioVolume`, `videoVolume`) when scheduling with `content-planning`. Music works only on a Reel and needs an account connected via Facebook; never keep `preview_url`. A person confirms the scheduling.
 
   ```js
   async () => {
@@ -223,7 +223,7 @@ When the work above is done, put the result on the GIMC canvas. Follow the `gimc
   }
   ```
 
-- Comment keyword → reply or DM runs in GIMC, never in an outside tool (no ManyChat, no comment monitor, cron, GitHub Action or `auto_responses.json`): save the rule as a concept with `gimc.social_save_reply_campaign` (keywords, link-free public reply, DM). Before the post is published, pass `item_id` (the post card) and `platform`; GIMC hangs it on the post once it is live and tells a person, who sets it live. On a published post pass `account_id` and `platform_post_id`.
+- Comment keyword → reply or DM runs in FutureFlowAI, never in an outside tool (no ManyChat, no comment monitor, cron, GitHub Action or `auto_responses.json`): save the rule as a concept with `gimc.social_save_reply_campaign` (keywords, link-free public reply, DM). Before the post is published, pass `item_id` (the post card) and `platform`; FutureFlowAI hangs it on the post once it is live and tells a person, who sets it live. On a published post pass `account_id` and `platform_post_id`.
 
   ```js
   async () => {
@@ -235,9 +235,9 @@ When the work above is done, put the result on the GIMC canvas. Follow the `gimc
   }
   ```
 
-- Render the video in GIMC with `gimc.canvas_render_reel` and follow `gimc.canvas_render_status` to done (reel-builder, "Render in GIMC"): that makes the video card with mp4 and poster itself, so there is nothing to upload. Render locally with Hyperframes (video-components, pinned at hyperframes@0.9.61) only when the user asks for it or the tool is not there, and say so. Use paid video services (for example Seedance or Runway) only when the user explicitly asks for it.
+- Render the video in FutureFlowAI with `gimc.canvas_render_reel` and follow `gimc.canvas_render_status` to done (reel-builder, "Render in FutureFlowAI"): that makes the video card with mp4 and poster itself, so there is nothing to upload. Render locally with Hyperframes (video-components, pinned at hyperframes@0.9.61) only when the user asks for it or the tool is not there, and say so. Use paid video services (for example Seedance or Runway) only when the user explicitly asks for it.
 - Then close in the chat with 1–3 sentences: what is ready, on which board or card, the link (`app_url` from the answer) and what the user can do now. Don't repeat in the chat what is on the canvas (no card texts, no list of titles), unless the user asks for the text there.
-- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, GIMC data or a source you name; anything else is marked "aanname" on the card.
+- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, FutureFlowAI data or a source you name; anything else is marked "aanname" on the card.
 - In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `gimc-canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `gimc-canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`gimc-canvas` §4).
 
 ```js

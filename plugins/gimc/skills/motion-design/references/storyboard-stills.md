@@ -1,4 +1,4 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes/references/storyboard.md`), Apache-2.0. GIMC-specific rules (brand, safe zones, captions on the voiceover, CTA keyword) are in motion-design/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes/references/storyboard.md`), Apache-2.0. FutureFlowAI-specific rules (brand, safe zones, captions on the voiceover, CTA keyword) are in motion-design/SKILL.md and win where they differ.
 
 # Storyboard recipe — plan a video as stills the person approves
 
@@ -6,7 +6,7 @@ Use it whenever a run makes or changes a storyboard: when the person asks for on
 
 A film's shots are planned in the SHOTS line of `SPEC.md` (`spec.md`); a storyboard turns those shots into stills when the person wants to approve them first, one frame per shot, carrying its `reads` and `sound` (`storyboard-format.md`).
 
-The person sees the plan as stills on the board, comments or draws on a frame, and says go. The board is `boards/storyboard.html`, and tools that show it find its frames by the classes in § 2; boxes marked any other way (`cell` boxes, `id="frame-NN"` markers) are not found. Hand it over as a link the person can open (or the stills on the GIMC canvas), never as a bare file path; their go is a plain "approved, build it".
+The person sees the plan as stills on the board, comments or draws on a frame, and says go. The board is `boards/storyboard.html`, and tools that show it find its frames by the classes in § 2; boxes marked any other way (`cell` boxes, `id="frame-NN"` markers) are not found. Hand it over as a link the person can open (or the stills on the FutureFlowAI canvas), never as a bare file path; their go is a plain "approved, build it".
 
 ## 1. The run
 

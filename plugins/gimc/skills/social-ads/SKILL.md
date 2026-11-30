@@ -1,7 +1,7 @@
 ---
 name: social-ads
 description: >
-  Reads the company's boosts and monthly ad budget in GIMC, proposes a boost of a published post (no
+  Reads the company's boosts and monthly ad budget in FutureFlowAI, proposes a boost of a published post (no
   money is committed: a person confirms the amount and starts it) and pauses a running boost. Use when
   the user says "boost deze post", "zet er budget op", "welke boosts lopen er", "hoeveel budget is er
   nog", "pauzeer de boost", "stop de advertentie", "promote this post", "stel een boost voor", "maak
@@ -10,24 +10,24 @@ user-invokable: true
 argument-hint: "[post, budget, goal or boost]"
 license: MIT
 metadata:
-  author: GIMC
+  author: FutureFlowAI
   version: "1.0.0"
   category: ads
 ---
 
-# Social ads in GIMC
+# Social ads in FutureFlowAI
 
-> **GIMC skill.** Call it "the GIMC Social Ads skill" in the user's language.
+> **FutureFlowAI skill.** Call it "the FutureFlowAI Social Ads skill" in the user's language.
 >
-> **GIMC tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
+> **FutureFlowAI tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
 > `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
 
-A boost turns a post that went out through GIMC into an ad. It costs the company real money, so the rules are strict:
-you **propose**, a person **decides**. A proposal commits nothing and calls no platform; in GIMC (Socials →
+A boost turns a post that went out through FutureFlowAI into an ad. It costs the company real money, so the rules are strict:
+you **propose**, a person **decides**. A proposal commits nothing and calls no platform; in FutureFlowAI (Socials →
 Advertenties) a person picks the ad account, confirms the amount and creates the boost (paused), and starts it in a
 separate step. You may **pause** a running boost: that only stops spending.
 
-With several GIMC workspaces, every `social_` call needs the workspace's `org_id` (from `gimc.canvas_get_context` or the
+With several FutureFlowAI workspaces, every `social_` call needs the workspace's `org_id` (from `gimc.canvas_get_context` or the
 list in the error).
 
 ## 1. Look first
@@ -42,7 +42,7 @@ list in the error).
 
 ## 2. Propose a boost
 
-Only a post that went out through GIMC can be boosted: a planning with `status` `published` (find its `schedule_id`
+Only a post that went out through FutureFlowAI can be boosted: a planning with `status` `published` (find its `schedule_id`
 with `gimc.canvas_list_schedule`, or in `publication` on `gimc.canvas_get_item`) on an account from `gimc.social_list_accounts` with
 the same platform.
 
@@ -83,10 +83,10 @@ async () => {
 `gimc.social_pause_boost` with the `boost_id` of an `active` boost, when the user asks or when the numbers clearly go wrong
 (spend without results). Say what you paused and why. Starting or resuming is always a person's work.
 
-## 4. Put it on GIMC
+## 4. Put it on FutureFlowAI
 
 Follow `gimc-canvas`. A proposal you make for a post that has a card: one short `note` on that card's board, frame
 "Publicatie", with the goal, budget and reason, `skill: "social-ads"` and a `derived` line from the post card.
 Results of a boost belong with the numbers of the post (the `social-insights` skill).
 
-If a GIMC tool fails, say what failed in one sentence; never try to boost another way.
+If a FutureFlowAI tool fails, say what failed in one sentence; never try to boost another way.

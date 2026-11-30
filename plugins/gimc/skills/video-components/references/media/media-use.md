@@ -1,4 +1,4 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`media-use/SKILL.md`), Apache-2.0. GIMC-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`media-use/SKILL.md`), Apache-2.0. FutureFlowAI-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
 
 **Running the CLI:** every `npx hyperframes@0.9.61 <command>` here runs the pinned CLI in a project copied from `assets/starter/`, with `HYPERFRAMES_NO_TELEMETRY=1`, `HYPERFRAMES_NO_UPDATE_CHECK=1` and `HYPERFRAMES_SKIP_SKILLS=1` set. `<SKILL_DIR>` is the video-components skill folder: its scripts are in `<SKILL_DIR>/scripts/media/`; run them with `node` from the project.
 
@@ -50,4 +50,4 @@ Scan a piece you build or review once for concrete gaps (on-screen text with no 
 | Install local tools, `--provider`, `--local-only`, RAM ladders | [setup-providers.md](setup-providers.md) |
 | Fades, gain, ducking, automation, effects, buses on placed tracks | [mixing.md](mixing.md) |
 | Local commands: grade, cutout, loudness, beats | [local.md](local.md) |
-| Tested ffmpeg recipes (GIMC) | [ffmpeg-recipes.md](ffmpeg-recipes.md) |
+| Tested ffmpeg recipes (FutureFlowAI) | [ffmpeg-recipes.md](ffmpeg-recipes.md) |

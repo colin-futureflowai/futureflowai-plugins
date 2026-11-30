@@ -8,7 +8,7 @@ import { SafeArea } from './SafeArea.mjs'
  * end-card (`cta` is its old name): "Comment KEYWORD" typed into a comment field, plus the promise, and the logo in
  * the brand slot: always 3 columns wide (BRAND_COLUMNS), on column 1, at the bottom of the content (the brand lands once, here,
  * with weight; never docked small in a corner of another beat). The keyword must be the one the
- * reply campaign in GIMC listens for (social-engagement). At least 2 s on screen (motion-design §9).
+ * reply campaign in FutureFlowAI listens for (social-engagement). At least 2 s on screen (motion-design §9).
  * `label` is the action word in the reel's language ("Comment", "Reageer").
  *
  * The field is the hero: as wide as the keyword allows in the safe area. Label and promise are on the cut frame already (faint) and land first (overlapping,

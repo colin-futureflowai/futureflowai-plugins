@@ -1,7 +1,7 @@
 ---
 name: brandbook
 description: >
-  Builds a brand design system on the GIMC canvas (colour, type, logo, imagery, components, voice,
+  Builds a brand design system on the FutureFlowAI canvas (colour, type, logo, imagery, components, voice,
   applied examples) from what the company already has, and saves the brand as data that every skill
   and HTML card uses. Use when the user says "brandbook", "brand guide", "design system",
   "designsysteem", "style guide", "huisstijl", "huisstijlgids", "merkboek", "maak een brandbook", "zet
@@ -10,25 +10,25 @@ user-invokable: true
 argument-hint: "[company or folder, optional website]"
 license: MIT
 metadata:
-  author: GIMC
+  author: FutureFlowAI
   version: "2.0.0"
   category: brand
 ---
 
-# Brandbook — a design system in five GIMC calls
+# Brandbook — a design system in five FutureFlowAI calls
 
-> **GIMC skill.** Call it "the GIMC Brandbook skill" in the user's language.
+> **FutureFlowAI skill.** Call it "the FutureFlowAI Brandbook skill" in the user's language.
 >
-> **GIMC tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
+> **FutureFlowAI tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
 > `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
 
-You build the brand's **design system** on the GIMC canvas: calm, specimen-like pages in the brand's own fonts,
+You build the brand's **design system** on the FutureFlowAI canvas: calm, specimen-like pages in the brand's own fonts,
 colours and photos, plus real applications. It should feel like the design system Claude Design makes, not like a
 filled-in template. You save the brand as data first (`gimc.canvas_set_brand`), so every card — now and later, from any
 skill — reads the same `--brand-*` variables.
 
 Read before you build: [references/design-system.md](references/design-system.md) (grid, labels, section recipes,
-fixed formats, sanitizer limits), [references/base.css](references/base.css) (the shared stylesheet: GIMC puts it in
+fixed formats, sanitizer limits), [references/base.css](references/base.css) (the shared stylesheet: FutureFlowAI puts it in
 every card made with `base: "designsysteem"`; read it for the class names, never copy it into a card), and the worked
 example for the made-up brand "TEST-Studio Noord": [references/brand-example.json](references/brand-example.json),
 [references/plan-example.json](references/plan-example.json) (part 1) and
@@ -36,29 +36,29 @@ example for the made-up brand "TEST-Studio Noord": [references/brand-example.jso
 
 ## Hard rules
 
-1. **Four or five GIMC calls:** `gimc.canvas_get_context` → `gimc.canvas_set_brand` → the plan in two parts (part 1 finds
+1. **Four or five FutureFlowAI calls:** `gimc.canvas_get_context` → `gimc.canvas_set_brand` → the plan in two parts (part 1 finds
    or creates the board; part 2 with `append: true` and `render: true`) → look at the result → at most one
    correction plan. Honest extras: +1 `gimc.canvas_create_folder` only when the client has no folder yet, +1
    `gimc.canvas_plan_status` only when a plan answer says `running`. Never place cards one by one, never use
    `gimc.canvas_create_items` or `gimc.canvas_create_html_card` for the brandbook.
-2. **Gather with your own tools, not with GIMC calls.** Website, Canva brand kit, files in the chat, the folder
+2. **Gather with your own tools, not with FutureFlowAI calls.** Website, Canva brand kit, files in the chat, the folder
    notes from step 1. Gathering happens before call 1 or between call 1 and call 2.
 3. **Everything real or visibly a proposal.** Every value has a source (client, website, Canva, the user) or is a
    proposal: `provenance` says `proposed`, the card shows a small "voorstel" tag (`<span class="tag">voorstel</span>`)
    and the cover's colophon lists it. Tell the user how many proposals there are.
 4. **No fakes.** Never draw a logo yourself and present it as theirs; never use coloured blocks as "photo" or write
    "logo volgt". Missing logo or photo: a neat empty slot (`<div class="slot">Logo</div>`: thin outline, only the role
-   name), tell the user and ask for the file (upload in the GIMC Merk panel or in the chat).
+   name), tell the user and ask for the file (upload in the FutureFlowAI Merk panel or in the chat).
 5. **Real fonts.** Google Fonts by exact family name (source `google`), uploaded font files (source `upload`), or a
    system stack only when the brand really uses one. Never a "looks like" substitute without saying so.
 6. **Measured, not guessed.** Contrast ratios computed with the WCAG formula (design-system.md); never write a
    ratio you did not compute.
 7. **Not done until the render is clean.** The render reports overflow, clipped text, broken images and font
    fallback per card. Never say "klaar" while a card has a finding or looks off in the contact sheet.
-8. **Only through the GIMC tools.** Roep GIMC nooit aan buiten de GIMC-tools (geen curl, scripts of tokens). Check
-   cards only through GIMC's render (the plan answer with its contact sheet and findings, `gimc.canvas_plan_status`, or
+8. **Only through the FutureFlowAI tools.** Roep FutureFlowAI nooit aan buiten de FutureFlowAI-tools (geen curl, scripts of tokens). Check
+   cards only through FutureFlowAI's render (the plan answer with its contact sheet and findings, `gimc.canvas_plan_status`, or
    `gimc.canvas_render_html_card`); never open them in a local browser and never make your own screenshots.
-9. **The canvas never blocks the work** (see `gimc-canvas`). If GIMC fails, still give the user the HTML pages as
+9. **The canvas never blocks the work** (see `gimc-canvas`). If FutureFlowAI fails, still give the user the HTML pages as
    files and say in one sentence what was skipped.
 
 ## 1. Context — call 1
@@ -74,10 +74,10 @@ gives `folders` (every active folder: `id`, `name`, `parent_id`), the folder pat
 folder's boards and the inbox.
 
 - **`org_id` on every later call.** The answer names the workspace (`workspace.org_id`). Pass that `org_id` on
-  every GIMC call after call 1 (`gimc.canvas_set_brand`, uploads, the plan, a render): without it a call can fail or land
+  every FutureFlowAI call after call 1 (`gimc.canvas_set_brand`, uploads, the plan, a render): without it a call can fail or land
   in another workspace.
 - **Pick the client folder from `folders`** (match the company name). Not there: `gimc.canvas_create_folder`, once.
-- **Board:** the plan targets `board: { folder_id, name: "Brandbook" }`; GIMC reuses that board or creates it. Is
+- **Board:** the plan targets `board: { folder_id, name: "Brandbook" }`; FutureFlowAI reuses that board or creates it. Is
   there already a "Brandbook" board in `boards` (an earlier brandbook), name the new one "Brandbook v2" (v3, …):
   the old board stays as it was, and the new board is empty, so the coordinates below fit.
 - An existing brand: start from it and change only what is new. Its `version` is your `expected_version` — but only
@@ -118,8 +118,8 @@ Keep a list `what → source`; it becomes `provenance` and the colophon.
   `line_height`, `weight`, `tracking_em`.
 - **space** (a list), **radius** (`sm`, `md`, `lg`, `pill`), **shadow** (`sm`, `md`), **motion** (`duration_ms`,
   `easing`).
-- **assets.logos** (`primary`, `light`, `dark`, `mark`) with the https URLs: GIMC fetches and stores them itself.
-  The answer's `assets.logos` has the stored GIMC URLs: use **those** in the cards. A logo that could not be fetched
+- **assets.logos** (`primary`, `light`, `dark`, `mark`) with the https URLs: FutureFlowAI fetches and stores them itself.
+  The answer's `assets.logos` has the stored FutureFlowAI URLs: use **those** in the cards. A logo that could not be fetched
   is in `warnings` and missing from `assets`: treat it as missing (rule 4). **assets.photos** with `url`, a
   true `alt` and `credit`.
 - **voice**: mission, positioning, audience, tone, do, dont, examples. **provenance**: `fixed` or `proposed` per
@@ -182,7 +182,7 @@ the default 520 and not rounded up: an empty band under the footer means `h` is 
 3. **Arrows** (`link`, relation `arrow`) between neighbouring frames, labels like "kleur → typografie".
 
 Each page is a full HTML document built from the classes of [references/base.css](references/base.css) and the
-recipes in design-system.md. **Never put base.css (or any part of it) in a card:** GIMC adds it with
+recipes in design-system.md. **Never put base.css (or any part of it) in a card:** FutureFlowAI adds it with
 `base: "designsysteem"`. A card has its own `<style>` only for rules the base lacks (the example's only one: the
 dark palette's colours). Colours and type through classes (`bg-accent`, `fg-text`, `t-h2`, `f-display`), not
 repeated inline styles. Content always in HTML: the board shows cards without scripts; a small inline script may add
