@@ -1,7 +1,7 @@
 {
   "name": "gimc",
   "version": "1.23.0",
-  "description": "Verouderd: installeer futureflowai@futureflowai (/plugin install futureflowai@futureflowai). Deze plugin werkt nog, maar krijgt geen nieuwe naam meer.",
+  "description": "Deprecated: this plugin has moved. Install futureflowai@futureflowai (/plugin marketplace add colin-futureflowai/futureflowai-plugins, then /plugin install futureflowai@futureflowai) and remove this one.",
   "author": {
     "name": "FutureFlowAI"
   },

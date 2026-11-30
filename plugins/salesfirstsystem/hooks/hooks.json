@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' '{\"systemMessage\":\"This plugin (salesfirstsystem) has moved: run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then remove salesfirstsystem.\"}'"
+          }
+        ]
+      }
+    ]
+  }
+}

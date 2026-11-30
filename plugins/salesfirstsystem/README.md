@@ -1,3 +1,5 @@
+> **Deprecated.** This plugin (salesfirstsystem) has moved: run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then remove salesfirstsystem.
+
 # Salesfirstsystem
 
 Salesfirstsystem is a plugin that brings 54 content skills (hooks, reels, carousels, captions, research and more) and

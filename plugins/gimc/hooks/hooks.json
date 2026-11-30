@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' '{\"systemMessage\":\"This plugin (gimc) has moved: run /plugin marketplace add colin-futureflowai/futureflowai-plugins and /plugin install futureflowai@futureflowai, then remove gimc.\"}'"
+          }
+        ]
+      }
+    ]
+  }
+}
