@@ -1,6 +1,6 @@
-# Tested ffmpeg recipes (Salesfirstsystem)
+# Tested ffmpeg recipes (Sales First System)
 
-Salesfirstsystem's own recipes for preparing reel files before the build, tested with the starter. They fill gaps the adopted
+Sales First System's own recipes for preparing reel files before the build, tested with the starter. They fill gaps the adopted
 media files leave. Raw material in `assets-src/`, finished files in `assets/`; check each result with
 `ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate:format=duration <file>`.
 

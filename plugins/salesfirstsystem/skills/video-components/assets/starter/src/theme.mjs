@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { esc } from './html.mjs'
 
 /**
- * The reel's theme, made from the folder's brand in Salesfirstsystem (gimc.canvas_get_brand) and written to props.json by the
+ * The reel's theme, made from the folder's brand in Sales First System (gimc.canvas_get_brand) and written to props.json by the
  * agent. Colours are brand roles; font files live in assets/fonts/ (never loaded from the network at render time).
  *
  * theme = {
@@ -11,7 +11,7 @@ import { esc } from './html.mjs'
  *   fonts: [{ role: 'display'|'body', family, fallback, files: [{ weight, file, style? }] }],
  *   logo?: 'logo.svg'            // in assets/
  *   pace?: 'calm'|'standard'|'snappy'
- *   css?: 'brand/brand.css'      // a stylesheet linked in <head>: in Salesfirstsystem the brand layer with the @font-face of the
+ *   css?: 'brand/brand.css'      // a stylesheet linked in <head>: in Sales First System the brand layer with the @font-face of the
  *                                // brand's letters, so fonts can name a family with `files: []`
  * }
  */

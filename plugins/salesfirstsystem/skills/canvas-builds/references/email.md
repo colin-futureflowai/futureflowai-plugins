@@ -1,10 +1,10 @@
 # Email templates — rules for `type: "email"`
 
-Salesfirstsystem stores the email as an HTML card (format `email`), shows it on the board and in the panel (desktop and mobile
+Sales First System stores the email as an HTML card (format `email`), shows it on the board and in the panel (desktop and mobile
 preview), and people use **HTML kopiëren** or **Downloaden (.html)** to put it in their mail tool. Mail tools are
 old browsers: write HTML that works in Outlook, Gmail and Apple Mail.
 
-## What Salesfirstsystem does with your HTML
+## What Sales First System does with your HTML
 
 - `var(--brand-…)` (with or without a fallback) becomes the value from the folder's brand. Unknown names stay and
   appear in `warnings`.

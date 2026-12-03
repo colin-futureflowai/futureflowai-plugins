@@ -89,5 +89,5 @@ reel-builder writes the build table with these columns; this is what the reviewe
 - Does the frame work in both states (with and without the presenter), and stay clear of the caption band?
 
 Source: adapted from HeyGen Hyperframes skills v0.9.61 (hyperframes/references/storyboard.md,
-hyperframes/references/storyboard-format.md, hyperframes/references/types/explainer.md), Apache-2.0; with Salesfirstsystem's
+hyperframes/references/storyboard-format.md, hyperframes/references/types/explainer.md), Apache-2.0; with Sales First System's
 research on coherent reels (failure types T1–T13, November 2026).

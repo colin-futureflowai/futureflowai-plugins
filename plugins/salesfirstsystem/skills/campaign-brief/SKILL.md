@@ -47,14 +47,14 @@ Provide message pillars, approved examples, prohibited claims, required assets, 
 
 Use social-listening, audience-personas, and positioning-audit to supply the evidence and message before this skill. Use cross-platform-distribution, paid-social-brief, influencer-partnerships, and content-calendar to execute it. Use launch-retrospective once the campaign has enough evidence to learn from.
 
-## Put it on Salesfirstsystem
+## Put it on Sales First System
 
-When the work above is done, put the result on the Salesfirstsystem canvas. Follow the `gimc-canvas` skill for how.
+When the work above is done, put the result on the Sales First System canvas. Follow the `gimc-canvas` skill for how.
 
 - Create the card(s) with kind `doc` in frame "Planning", with `skill: "campaign-brief"` and the `run_id` of this run.
 - If this work came from a card on the board, draw a line with relation `derived` from that source card to the new card(s).
 - Then close in the chat with 1–3 sentences: what is ready, on which board or card, the link (`app_url` from the answer) and what the user can do now. Don't repeat in the chat what is on the canvas (no card texts, no list of titles), unless the user asks for the text there.
-- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, Salesfirstsystem data or a source you name; anything else is marked "aanname" on the card.
+- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, Sales First System data or a source you name; anything else is marked "aanname" on the card.
 - In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `gimc-canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `gimc-canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`gimc-canvas` §4).
 
 ```js

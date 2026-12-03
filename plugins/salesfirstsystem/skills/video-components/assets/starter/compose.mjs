@@ -1,5 +1,5 @@
 // props → the HTML of index.html (a Hyperframes composition). Pure: the same props always give the same HTML, nothing
-// is written. build.mjs runs it on props.json; Salesfirstsystem runs it to turn a reel from before the free composition into one.
+// is written. build.mjs runs it on props.json; Sales First System runs it to turn a reel from before the free composition into one.
 // The file system is only read for font files (theme.fonts[].files) and presenter frames, both under `dir`.
 import { ActorObjectBeat } from './src/components/ActorObjectBeat.mjs'
 import { Captions } from './src/components/Captions.mjs'

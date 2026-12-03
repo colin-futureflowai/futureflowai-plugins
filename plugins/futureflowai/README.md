@@ -2,7 +2,7 @@
 
 FutureFlowAI is a plugin that brings 54 content skills (hooks, reels, carousels, captions, research and more) and
 FutureFlowAI's own skills together with a connection to your FutureFlowAI workspace. When you ask for it, a skill puts its
-result as a card on your FutureFlowAI canvas, so the whole content process stays in one place. Version 1.23.0.
+result as a card on your FutureFlowAI canvas, so the whole content process stays in one place. Version 1.24.0.
 
 ## Skills at a glance
 
@@ -15,6 +15,8 @@ result as a card on your FutureFlowAI canvas, so the whole content process stays
 | Measure | Numbers, audits, readouts and retrospectives. | `analytics-readout`, `bio-profile-optimizer`, `content-audit`, `launch-retrospective`, `marketing-report`, `profile-conversion-audit`, `reel-analyzer`, `social-analytics-report`, `social-insights` |
 | Engage and outreach | Comments, DMs, collaborations and creators. | `collab-outreach`, `comment-mining`, `creator-outreach`, `dm-script-writer`, `social-engagement` |
 | Brand | The brand and design system of a folder. | `brandbook` |
+| Sales and leads | Finding and enriching leads and turning a good test into a recurring feed. | `leads-apify` |
+| Platform | Working with the platform itself: inbox, calendar, Ads, sequences and approvals. | `gimc-platform` |
 | Hub | Canvas rules and which skill takes the next step | `gimc-canvas` |
 
 ## What this plugin connects to

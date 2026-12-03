@@ -1,13 +1,13 @@
 # Carousels — rules for `type: "carousel"`
 
-Each slide is its own small HTML page. Salesfirstsystem adds the brand layer (and with `base: "designsysteem"` the shared Salesfirstsystem
+Each slide is its own small HTML page. Sales First System adds the brand layer (and with `base: "designsysteem"` the shared Sales First System
 style), sanitises it like an HTML card, renders it in a browser without network access of its own and stores a PNG:
 **1080×1350** for `size: "4:5"` (default) or **1080×1080** for `"1:1"`. The card on the board is a strip people can
 swipe; the panel can reorder slides and download PNGs or a ZIP.
 
 ## Canvas of a slide
 
-Design in **CSS pixels at half size**: 540×675 (4:5) or 540×540 (1:1). Salesfirstsystem renders at 2×, so a 22 px font
+Design in **CSS pixels at half size**: 540×675 (4:5) or 540×540 (1:1). Sales First System renders at 2×, so a 22 px font
 becomes 44 px in the PNG. Fix the page to exactly that size:
 
 ```html

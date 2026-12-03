@@ -1,6 +1,6 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes-cli/SKILL.md`), Apache-2.0. Salesfirstsystem-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes-cli/SKILL.md`), Apache-2.0. Sales First System-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
 
-**Running the CLI:** every `npx hyperframes@0.9.61 <command>` here runs the pinned CLI in a project copied from `assets/starter/` (after `npm install`), with `HYPERFRAMES_NO_TELEMETRY=1`, `HYPERFRAMES_NO_UPDATE_CHECK=1` and `HYPERFRAMES_SKIP_SKILLS=1` set. The starter's npm scripts (`npm run check`, `inspect`, `stills`, `render`) wrap the commands Salesfirstsystem uses most.
+**Running the CLI:** every `npx hyperframes@0.9.61 <command>` here runs the pinned CLI in a project copied from `assets/starter/` (after `npm install`), with `HYPERFRAMES_NO_TELEMETRY=1`, `HYPERFRAMES_NO_UPDATE_CHECK=1` and `HYPERFRAMES_SKIP_SKILLS=1` set. The starter's npm scripts (`npm run check`, `inspect`, `stills`, `render`) wrap the commands Sales First System uses most.
 
 # HyperFrames CLI
 

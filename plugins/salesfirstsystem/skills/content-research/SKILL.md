@@ -62,15 +62,15 @@ reels you studied. View counts come from real data (Composio / what the user pro
 
 *Pairs with `reel-analyzer`, `going-viral`, and `reel-scripter`.*
 
-## Put it on Salesfirstsystem
+## Put it on Sales First System
 
-When the work above is done, put the result on the Salesfirstsystem canvas. Follow the `gimc-canvas` skill for how.
+When the work above is done, put the result on the Sales First System canvas. Follow the `gimc-canvas` skill for how.
 
 - Create the card(s) with kind `analysis` in frame "Onderzoek", with `skill: "content-research"` and the `run_id` of this run.
 - If this work came from a card on the board, draw a line with relation `derived` from that source card to the new card(s).
 - Each social video you found (Instagram, TikTok, YouTube) is its own `link` card with its thumbnail as poster, account and numbers, next to the analysis; see `gimc-canvas` (media, "Social video from another account").
 - Then close in the chat with 1–3 sentences: what is ready, on which board or card, the link (`app_url` from the answer) and what the user can do now. Don't repeat in the chat what is on the canvas (no card texts, no list of titles), unless the user asks for the text there.
-- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, Salesfirstsystem data or a source you name; anything else is marked "aanname" on the card.
+- Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, Sales First System data or a source you name; anything else is marked "aanname" on the card.
 - In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `gimc-canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `gimc-canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`gimc-canvas` §4).
 
 ```js

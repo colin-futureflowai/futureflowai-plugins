@@ -1,7 +1,7 @@
 ---
 name: social-engagement
 description: >
-  All about comments on the company's own posts in Salesfirstsystem: reads them, writes reply drafts a
+  All about comments on the company's own posts in Sales First System: reads them, writes reply drafts a
   person posts, and sets up, changes, pauses or ends keyword campaigns (comment WORD → link-free reply
   + DM with the lead magnet) that a person sets live. Use when the user says "beantwoord de
   reacties", "zet een conceptantwoord klaar", "reactie-campagne", "comment to DM", "DM everyone who
@@ -11,24 +11,24 @@ user-invokable: true
 argument-hint: "[post, account or campaign, what to do]"
 license: MIT
 metadata:
-  author: Salesfirstsystem
+  author: Sales First System
   version: "1.0.0"
   category: engagement
 ---
 
-# Social engagement in Salesfirstsystem
+# Social engagement in Sales First System
 
-> **Salesfirstsystem skill.** Call it "the Salesfirstsystem Social Engagement skill" in the user's language.
+> **Sales First System skill.** Call it "the Sales First System Social Engagement skill" in the user's language.
 >
-> **Salesfirstsystem tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
+> **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
 > `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
 
 You help the company answer people on its own posts. You read comments, write reply **drafts**, and prepare reply
-campaigns. You never post in public yourself: a person reads your draft in Salesfirstsystem (Socials → Reacties), may change it,
+campaigns. You never post in public yourself: a person reads your draft in Sales First System (Socials → Reacties), may change it,
 and posts it. A reply campaign goes live only when a person switches it on (Socials → Reactie-campagnes). Each answer
 has an `app_url` to send them there.
 
-With several Salesfirstsystem workspaces, every `social_` call needs the workspace's `org_id` (from `gimc.canvas_get_context` or the
+With several Sales First System workspaces, every `social_` call needs the workspace's `org_id` (from `gimc.canvas_get_context` or the
 list in the error).
 
 ## 1. Read the comments
@@ -91,7 +91,7 @@ Facebook), once per person, up to a daily maximum.
   to `word`. With `campaign_id` only the fields you give change. It is always saved as a draft or keeps its status.
 - `{{first_name}}` in a reply or DM is filled in with the commenter's first name; keep messages useful without it.
 - Pause or end: `gimc.social_set_reply_campaign_status` with `paused` or `ended`. Ending is final.
-- Going live: tell the user to switch it on in Salesfirstsystem (`app_url`); a person confirms the daily maximum there.
+- Going live: tell the user to switch it on in Sales First System (`app_url`); a person confirms the daily maximum there.
 
 ### Writing a keyword campaign
 
@@ -104,10 +104,10 @@ A reel or post with a "comment WORD and I'll send it" CTA gets a campaign, befor
 - Only promise what gets delivered: if the CTA says "comment WORD → I'll DM it", the DM holds the resource.
 - A comment that does not match the keyword gets no automatic reply: write a draft (section 2) or leave it for a person.
 - Never use an outside tool for this (no ManyChat, comment monitor, cron job, GitHub Action or `auto_responses.json`).
-  The rule lives in Salesfirstsystem.
+  The rule lives in Sales First System.
 
 Before the post is published, pass `item_id` (the post card on the canvas) and `platform` instead of `account_id` and
-`platform_post_id`; Salesfirstsystem hangs the campaign on the post once it is live and tells a person, who sets it live.
+`platform_post_id`; Sales First System hangs the campaign on the post once it is live and tells a person, who sets it live.
 
 ```js
 async () => {
@@ -119,13 +119,13 @@ async () => {
 }
 ```
 
-Tell the user the campaign waits for a person to check it and set it live in Salesfirstsystem.
+Tell the user the campaign waits for a person to check it and set it live in Sales First System.
 
-## 4. Put it on Salesfirstsystem
+## 4. Put it on Sales First System
 
 Follow `gimc-canvas` for the board. For a reply round: one `note` card in frame "Reacties" with the post, how many
 drafts you made and the themes in the comments (no names), `skill: "social-engagement"`. A campaign you set up: one
 `doc` card with the post, keywords, messages and daily maximum. Comments with a recurring question are a content
 idea: suggest one in a sentence.
 
-If a Salesfirstsystem tool fails, say what failed in one sentence and still give the user the drafts as text.
+If a Sales First System tool fails, say what failed in one sentence and still give the user the drafts as text.

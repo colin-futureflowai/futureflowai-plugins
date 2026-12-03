@@ -1,6 +1,6 @@
-# Scheduling posts in the Salesfirstsystem content calendar
+# Scheduling posts in the Sales First System content calendar
 
-A plan with dates belongs in the Salesfirstsystem content calendar, not only in a document. The calendar shows every scheduled
+A plan with dates belongs in the Sales First System content calendar, not only in a document. The calendar shows every scheduled
 card per month or week at `/marketing/kalender` and as a layer in the user's agenda (`/agenda`). The full steps are in
 the `content-planning` skill; this is the short version.
 
@@ -23,12 +23,12 @@ once; promise a post goes out only when `at_platform` is true. Approval and the 
 
 1. **Every post is a card.** Schedule the cards you put on the board in this run (or cards the user points to). Any card
    kind works. The caption under the post is always `data.caption` of the card (never its script or `body`): write it
-   on the card before you ask for approval; Salesfirstsystem posts exactly that text.
-2. **Times are Amsterdam time.** Give `scheduled_at` without offset (`2026-11-12T10:00`): Salesfirstsystem reads it as
+   on the card before you ask for approval; Sales First System posts exactly that text.
+2. **Times are Amsterdam time.** Give `scheduled_at` without offset (`2026-11-12T10:00`): Sales First System reads it as
    Europe/Amsterdam. Only future times. "Next week" means Monday to Sunday of the coming week.
 3. **One running schedule per card.** If a card is already scheduled, the error names its `schedule_id`: move that one
    with `gimc.canvas_reschedule_post` instead of scheduling again.
-4. **Platforms**: `instagram`, `linkedin`, `facebook`, `tiktok`, `x`, `youtube`. Without `platforms` Salesfirstsystem takes the
+4. **Platforms**: `instagram`, `linkedin`, `facebook`, `tiktok`, `x`, `youtube`. Without `platforms` Sales First System takes the
    card's platform; a card without one needs `platforms`.
 5. **Check, then report.** After scheduling, call `gimc.canvas_list_schedule` for the same window and tell the user in one
    short list what is planned when, plus the one-sentence `publish_note`.

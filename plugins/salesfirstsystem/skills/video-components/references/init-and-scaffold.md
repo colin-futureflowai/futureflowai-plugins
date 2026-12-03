@@ -1,8 +1,8 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes-cli/references/init-and-scaffold.md`), Apache-2.0. Salesfirstsystem-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes-cli/references/init-and-scaffold.md`), Apache-2.0. Sales First System-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
 
 # init, capture
 
-Scaffolding commands. A Salesfirstsystem reel starts from a copy of `assets/starter/` instead of `init`; use `init` for a project the starter does not cover (another format, a capture). Use these instead of creating files by hand — they set up the right file structure, copy media, and run transcription.
+Scaffolding commands. A Sales First System reel starts from a copy of `assets/starter/` instead of `init`; use `init` for a project the starter does not cover (another format, a capture). Use these instead of creating files by hand — they set up the right file structure, copy media, and run transcription.
 
 ## init
 

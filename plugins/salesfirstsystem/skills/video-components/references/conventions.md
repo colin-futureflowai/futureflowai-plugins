@@ -1,4 +1,4 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes-cli/references/conventions.md`), Apache-2.0. Salesfirstsystem-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes-cli/references/conventions.md`), Apache-2.0. Sales First System-specific rules are in motion-design/SKILL.md and video-components/SKILL.md and win where they differ.
 
 # CLI conventions for agents and CI
 

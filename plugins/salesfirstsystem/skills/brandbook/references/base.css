@@ -1,4 +1,4 @@
-/* Salesfirstsystem designsysteem — reference only. Salesfirstsystem puts this stylesheet into every card made with base: "designsysteem"
+/* Sales First System designsysteem — reference only. Sales First System puts this stylesheet into every card made with base: "designsysteem"
    (right after the brand layer). Never copy it into a card: use its classes and write only the card's own rules. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}

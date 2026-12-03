@@ -6,7 +6,7 @@
 //   node script-check.mjs script.md --lang nl --target 45 --core "promptpiramide"
 //   node script-check.mjs beats.json --target 30                 a script table as JSON (see SKILL.md, "The script table")
 //   node script-check.mjs script.md --words vo-words.json        measure against the real voice-over timings
-//   node script-check.mjs vo-words.json --target 40              only timings ([{ text, startMs, endMs }], e.g. Salesfirstsystem captions)
+//   node script-check.mjs vo-words.json --target 40              only timings ([{ text, startMs, endMs }], e.g. Sales First System captions)
 //
 // Input: Markdown or plain text (a table with a "spoken line" column is read as the script table; headings, quotes and
 // code fences are skipped), or JSON. Tag the line that promises the payoff with [value] to measure speed to value

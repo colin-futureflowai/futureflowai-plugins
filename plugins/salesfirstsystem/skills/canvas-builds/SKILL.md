@@ -1,7 +1,7 @@
 ---
 name: canvas-builds
 description: >
-  Builds ready-to-use pieces on the Salesfirstsystem canvas in the folder's brand: an email template (email- safe
+  Builds ready-to-use pieces on the Sales First System canvas in the folder's brand: an email template (email- safe
   HTML and plain text), a carousel (slides as PNG), a social post or a story (1080×1920). Use when the
   user says "email template", "newsletter", "nieuwsbrief", "maak een carousel", "carrousel van 6
   slides", "social post", "LinkedIn-post", "Instagram-post", "maak een story", or when another skill
@@ -10,19 +10,19 @@ user-invokable: true
 argument-hint: "[what to build, topic, folder or company]"
 license: MIT
 metadata:
-  author: Salesfirstsystem
+  author: Sales First System
   version: "1.0.0"
   category: content
 ---
 
-# Builds — email, carousel, post and story in one Salesfirstsystem call
+# Builds — email, carousel, post and story in one Sales First System call
 
-> **Salesfirstsystem skill.** Call it "the Salesfirstsystem Builds skill" in the user's language.
+> **Sales First System skill.** Call it "the Sales First System Builds skill" in the user's language.
 >
-> **Salesfirstsystem tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
+> **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
 > `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
 
-You design the piece yourself, in the brand of the folder, and Salesfirstsystem turns it into a card that people can use right
+You design the piece yourself, in the brand of the folder, and Sales First System turns it into a card that people can use right
 away: an email they can copy into their mail tool, slides they can download as PNG or ZIP, a post the content
 calendar can schedule. One tool does all four: `gimc.canvas_create_build` with a `type`.
 
@@ -34,24 +34,24 @@ Read the reference for the type before you build:
 
 ## Hard rules
 
-1. **Three Salesfirstsystem calls, sometimes four:** `gimc.canvas_get_context` (with `workspace` and `folder` from the request) →
+1. **Three Sales First System calls, sometimes four:** `gimc.canvas_get_context` (with `workspace` and `folder` from the request) →
    `gimc.canvas_create_build` → look at the answer → at most one corrected build as a variant (`parent_id` = the first
    card, `relation: "variant"`). Pass `workspace.org_id` from the first answer on every later call.
 2. **The brand comes from the folder.** Read `brand` in the context answer (colours, fonts, logos, photos, voice).
    Slides get the brand layer automatically: use `var(--brand-color-accent)`, `var(--brand-font-heading)` and so on.
-   In an email the same `var(--brand-…)` names work inline: Salesfirstsystem replaces them with the real values (mail tools do
+   In an email the same `var(--brand-…)` names work inline: Sales First System replaces them with the real values (mail tools do
    not know CSS variables). No brand in the folder: pick a calm neutral palette and say so in one sentence.
 3. **Write in the brand's voice and the user's language.** Use `voice` (tone, do, dont) from the brand. Use only
    facts the user gave or the brand holds; placeholders look like `{{first_name}}`, never invented numbers or quotes.
 4. **Look before you say done.** The answer brings a contact sheet image and `reports` per slide (overflow, blocked
    addresses) or `warnings` for an email. Fix real findings (text cut off, too wide, a broken image) with one variant.
-   Never check with a local browser, screenshots or curl: only Salesfirstsystem's answer counts. Never call Salesfirstsystem outside the Salesfirstsystem
+   Never check with a local browser, screenshots or curl: only Sales First System's answer counts. Never call Sales First System outside the Sales First System
    tools.
 5. **Where it lands.** The board from the request; otherwise "In productie" in the folder (create it with
    `gimc.canvas_create_board` if it is missing). Give the card a short title ("Carrousel: 5 fouten bij je offerte"),
    `skill: "canvas-builds"` (or the content skill that asked for it) and a `run_id`. A frame is optional; with
-   `frame_id` Salesfirstsystem finds a free spot.
-6. **Never send anything.** Salesfirstsystem does not send email or publish posts; people copy, download or schedule.
+   `frame_id` Sales First System finds a free spot.
+6. **Never send anything.** Sales First System does not send email or publish posts; people copy, download or schedule.
 
 ## The call
 

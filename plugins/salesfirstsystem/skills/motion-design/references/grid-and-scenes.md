@@ -1,6 +1,6 @@
-# Grid and scene types — Salesfirstsystem's own layout system
+# Grid and scene types — Sales First System's own layout system
 
-Salesfirstsystem's layout for 9:16 reels, used by the scene types of [video-components](../../video-components/SKILL.md). The
+Sales First System's layout for 9:16 reels, used by the scene types of [video-components](../../video-components/SKILL.md). The
 storyboard ([storyboard.md](storyboard.md)) fills the slots; safe areas: [safe-zones.md](safe-zones.md).
 
 ## The grid

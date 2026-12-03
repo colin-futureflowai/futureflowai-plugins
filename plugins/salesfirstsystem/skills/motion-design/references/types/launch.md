@@ -1,4 +1,4 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes/references/types/launch.md`), Apache-2.0. Salesfirstsystem-specific rules (brand, safe zones, captions on the voiceover, CTA keyword) are in motion-design/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes/references/types/launch.md`), Apache-2.0. Sales First System-specific rules (brand, safe zones, captions on the voiceover, CTA keyword) are in motion-design/SKILL.md and win where they differ.
 
 # Launch, promo and feature films
 

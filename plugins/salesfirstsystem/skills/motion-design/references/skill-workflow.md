@@ -1,4 +1,4 @@
-> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes/SKILL.md`), Apache-2.0. Salesfirstsystem-specific rules (brand, safe zones, captions on the voiceover, CTA keyword) are in motion-design/SKILL.md and win where they differ.
+> Adopted from HeyGen Hyperframes skills v0.9.61 (`hyperframes/SKILL.md`), Apache-2.0. Sales First System-specific rules (brand, safe zones, captions on the voiceover, CTA keyword) are in motion-design/SKILL.md and win where they differ.
 
 **Running the CLI:** every `npx hyperframes@0.9.61 <command>` here runs in a project copied from `video-components/assets/starter` (after `npm install`), always at the pinned version 0.9.61. Preview and render go through that project's scripts: `npm run inspect` (build, `check`, every frame and a contact sheet) and `npm run render` ([video-components](../../video-components/SKILL.md), [cli.md](../../video-components/references/cli.md)).
 

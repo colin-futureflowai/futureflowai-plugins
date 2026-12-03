@@ -1,23 +1,23 @@
 ---
 name: motion-design
 description: >
-  Design rules for short vertical video, Salesfirstsystem's own motion library: storyboard before code, grid and scene types,
+  Design rules for short vertical video, Sales First System's own motion library: storyboard before code, grid and scene types,
   hero size, banned defaults, type and reading time, contrast, captions, easing per role, rhythm, diagrams, the CTA
-  card and the safe zones per platform. The brand comes from Salesfirstsystem. Use when designing or reviewing a reel, before
+  card and the safe zones per platform. The brand comes from Sales First System. Use when designing or reviewing a reel, before
   rendering, or when the user says "make it look better", "text is unreadable", "safe zones", "looks random",
   "looks generated" or "animation feels off".
 user-invokable: true
 argument-hint: "[the reel or frames to design or review, and the target platform]"
 license: MIT
 metadata:
-  author: Salesfirstsystem
+  author: Sales First System
   version: "3.0.0"
   category: content
 ---
 
 # Motion design for short vertical video
 
-> **Salesfirstsystem skill.** Call it "the Salesfirstsystem Motion Design skill" in the user's language.
+> **Sales First System skill.** Call it "the Sales First System Motion Design skill" in the user's language.
 
 The rules a good motion designer applies to every reel. They decide *how* a reel looks and moves;
 [reel-builder](../reel-builder/SKILL.md) decides *what* it says, and [video-components](../video-components/SKILL.md)
@@ -26,14 +26,14 @@ one second, often without sound.
 
 ## 0. The library
 
-This skill and its references are Salesfirstsystem's own motion library: HeyGen's Hyperframes skills 0.9.61 adopted
-(Apache-2.0, see [NOTICE](NOTICE)), plus Salesfirstsystem's own rules; Salesfirstsystem maintains it from here. The rules below are the
+This skill and its references are Sales First System's own motion library: HeyGen's Hyperframes skills 0.9.61 adopted
+(Apache-2.0, see [NOTICE](NOTICE)), plus Sales First System's own rules; Sales First System maintains it from here. The rules below are the
 short form; the depth is in the references.
 
 | Read | When |
 |---|---|
-| [storyboard.md](references/storyboard.md) | always, before any code: message, scene type, hero, relations, legend (Salesfirstsystem's own) |
-| [grid-and-scenes.md](references/grid-and-scenes.md) | the grid, the tokens, the scene types and their slots (Salesfirstsystem's own) |
+| [storyboard.md](references/storyboard.md) | always, before any code: message, scene type, hero, relations, legend (Sales First System's own) |
+| [grid-and-scenes.md](references/grid-and-scenes.md) | the grid, the tokens, the scene types and their slots (Sales First System's own) |
 | [skill-workflow.md](references/skill-workflow.md) | the whole workflow of a Hyperframes video, from brief to render |
 | [spec.md](references/spec.md) | composition numbers, every adjective as a number, "BANNED by default" |
 | [motion.md](references/motion.md) | eases by role, entrance recipes, holds, rhythm, transitions with a cause |
@@ -42,19 +42,19 @@ short form; the depth is in the references.
 | [look.md](references/look.md), [film.md](references/film.md), [sound.md](references/sound.md) | backgrounds, texture and grade; filmic techniques; voiceover, music and effects |
 | [review.md](references/review.md) | the review loop |
 | `references/types/` | per kind of video: [vertical](references/types/vertical.md), [explainer](references/types/explainer.md), [data](references/types/data.md), [character](references/types/character.md), [music](references/types/music.md), [launch](references/types/launch.md), [3d](references/types/3d.md) |
-| `assets/frame-presets/` | 13 deck looks (FRAME.md + caption skin), as [look.md](references/look.md) describes them; never instead of the brand from Salesfirstsystem (§1) |
-| [safe-zones.md](references/safe-zones.md) | the pixels per platform (Salesfirstsystem's own) |
+| `assets/frame-presets/` | 13 deck looks (FRAME.md + caption skin), as [look.md](references/look.md) describes them; never instead of the brand from Sales First System (§1) |
+| [safe-zones.md](references/safe-zones.md) | the pixels per platform (Sales First System's own) |
 | [hyperframes-inventory.md](references/hyperframes-inventory.md) | every Hyperframes 0.9.61 file: adopted, learned from, not or later, and why |
 
 The adopted files are the Hyperframes text, changed only where it must (pinned 0.9.61, GSAP and fonts local, render
-through video-components, no HeyGen account steps). What Salesfirstsystem decides wins over any source: the brand from Salesfirstsystem (§1), the safe area per platform (§2), captions synced to
+through video-components, no HeyGen account steps). What Sales First System decides wins over any source: the brand from Sales First System (§1), the safe area per platform (§2), captions synced to
 the voiceover (§6), the CTA card on the keyword of the reply campaign (§9), reading time in the reel's language (§5).
 Rendering only as [video-components](../video-components/SKILL.md) says (pinned version, GSAP and fonts as local
 files, no CDN).
 
-## 1. The brand comes from Salesfirstsystem, never from taste
+## 1. The brand comes from Sales First System, never from taste
 
-Colours, fonts, logo and motion feel come from the brand of the folder in Salesfirstsystem
+Colours, fonts, logo and motion feel come from the brand of the folder in Sales First System
 (`gimc.canvas_get_brand`, or the `brand` in `gimc.canvas_get_context`). Never pick a colour or a font
 yourself while a brand exists. No brand yet: say so in one sentence, offer [brandbook](../brandbook/SKILL.md),
 and meanwhile use a neutral proposal marked "aanname" (assumption).
@@ -211,7 +211,7 @@ Motion directs attention; it is not decoration. Recipes and the measured numbers
 - One action, in the words of the caption ("Comment GIDS"). Large, inside the safe area, on screen for at
   least 2 s; the brand lands once here, with weight: the logo in the brand slot (3 columns, on column 1, at the
   bottom of the content), never docked small anywhere else.
-- The keyword is exactly the one the reply campaign in Salesfirstsystem listens for (see
+- The keyword is exactly the one the reply campaign in Sales First System listens for (see
   [social-engagement](../social-engagement/SKILL.md)).
 
 ## 10. Check before you call it done

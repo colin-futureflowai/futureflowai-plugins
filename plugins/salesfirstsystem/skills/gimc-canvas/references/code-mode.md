@@ -1,6 +1,6 @@
-# Calling Salesfirstsystem in code (gimc_search and gimc_execute)
+# Calling Sales First System in code (gimc_search and gimc_execute)
 
-Salesfirstsystem has two tools for all of its work, plus `plugin_info`:
+Sales First System has two tools for all of its work, plus `plugin_info`:
 
 - **`gimc_search`** — find tools. Your code gets `ctx.catalog`: one entry per tool you may use, with `name`,
   `namespace` (`canvas`, `social`, `ads`, `messaging`, `calendar`, `sequences`), `description`, `readOnly`,

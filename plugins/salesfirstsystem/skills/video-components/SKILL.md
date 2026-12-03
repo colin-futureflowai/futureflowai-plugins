@@ -3,45 +3,45 @@ name: video-components
 description: >
   A ready Hyperframes starter (HTML, CSS, a GSAP timeline) for 9:16 reels: scene types with slots on a grid (hook,
   text, media, diagram, compare, actor-object, stack, presenter, end-card), a storyboard the build checks, and
-  inspect.mjs, which checks every frame and makes a contact sheet before the render. Themed from the brand in Salesfirstsystem.
+  inspect.mjs, which checks every frame and makes a contact sheet before the render. Themed from the brand in Sales First System.
   Use when the user says "render the reel", "make the video", "add subtitles", "show the safe zones" or "check how
   the reel looks". Design rules: motion-design.
 user-invokable: true
 argument-hint: "[the build table or props of the reel, the target platform]"
 license: MIT
 metadata:
-  author: Salesfirstsystem
+  author: Sales First System
   version: "3.0.0"
   category: content
 ---
 
 # Video components — the reel library
 
-> **Salesfirstsystem skill.** Call it "the Salesfirstsystem Video Components skill" in the user's language.
+> **Sales First System skill.** Call it "the Sales First System Video Components skill" in the user's language.
 
 A small [Hyperframes](https://github.com/heygen-com/hyperframes) project with scene types that already
-follow [motion-design](../motion-design/SKILL.md): brand colours and fonts from Salesfirstsystem, a 6-column grid with spacing
+follow [motion-design](../motion-design/SKILL.md): brand colours and fonts from Sales First System, a 6-column grid with spacing
 and figure tokens, type sizes for 1080×1920 with heroes fitted to the width, everything that must be read inside the
 platform's safe area, eases and durations per role, and entrances that change from beat to beat. Every element sits
 in a slot of its scene type or hangs on a part, so whatever moves the group moves it too.
 You fill in `props.json`; `build.mjs` turns it into `index.html` (the composition) and Hyperframes renders
 that to an mp4. You do not write the components again for every reel. [reel-builder](../reel-builder/SKILL.md)
-decides what the reel says; Salesfirstsystem renders the built `index.html` as a composition (`gimc.canvas_render_reel`).
+decides what the reel says; Sales First System renders the built `index.html` as a composition (`gimc.canvas_render_reel`).
 
 The project is in [assets/starter/](assets/starter/): `build.mjs` (props → `index.html`), `src/components/`,
 `src/theme.mjs` (grid, tokens, type), `src/storyboard.mjs` (the storyboard check), `src/safe-zones.mjs`,
-`src/motion.mjs`, `inspect.mjs` (section 4), `props.json`, `examples/` (every scene type; Salesfirstsystem's
+`src/motion.mjs`, `inspect.mjs` (section 4), `props.json`, `examples/` (every scene type; Sales First System's
 rules), `assets/`.
 
 The references are HeyGen's Hyperframes CLI and media skills 0.9.61, adopted (Apache-2.0, see [NOTICE](NOTICE)) and
-changed only where Salesfirstsystem's setup needs it; the rules of this file win where they differ:
+changed only where Sales First System's setup needs it; the rules of this file win where they differ:
 
 | Read | When |
 |---|---|
 | [cli.md](references/cli.md) | the CLI; detail in [lint-validate-inspect.md](references/lint-validate-inspect.md), [preview-render.md](references/preview-render.md), [doctor-browser.md](references/doctor-browser.md) and the other files next to it |
 | [format.md](references/format.md), [runtimes.md](references/runtimes.md) | what the runtime needs from a composition; other runtimes in a clip |
 | [media/media-use.md](references/media/media-use.md) | footage, audio, grading, treatments, transcripts, captions |
-| [media/ffmpeg-recipes.md](references/media/ffmpeg-recipes.md) | tested ffmpeg commands (Salesfirstsystem's own) |
+| [media/ffmpeg-recipes.md](references/media/ffmpeg-recipes.md) | tested ffmpeg commands (Sales First System's own) |
 | `scripts/media/` | adopted helpers (ducking, transcript cuts, dither, audio carve); `build.mjs` overwrites what they write into `index.html` |
 
 ## 0. Licences
@@ -64,15 +64,15 @@ changed only where Salesfirstsystem's setup needs it; the rules of this file win
 3. Once per machine, `npx hyperframes@0.9.61 browser ensure` installs the headless Chrome it renders with.
    A sandbox that cannot download it (Cowork): see `gimc-canvas` → references/media.md, "Rendering video
    in a sandbox".
-4. What the CLI does and which of its commands Salesfirstsystem uses: [references/cli.md](references/cli.md).
-   **Three rules** in Salesfirstsystem, because the same composition must also render in a VM without network:
+4. What the CLI does and which of its commands Sales First System uses: [references/cli.md](references/cli.md).
+   **Three rules** in Sales First System, because the same composition must also render in a VM without network:
    - GSAP is a local file (`vendor/gsap.min.js`, copied by `build.mjs` from the pinned CLI), never a CDN
      script. A CDN fails the render without network.
    - Fonts are always local files with `@font-face` (section 2), never Google Fonts at render time.
    - No external URL at all in the composition: every image, video, logo and voiceover is a file in `assets/`.
      `build.mjs` refuses props with a URL.
 
-## 2. The theme from the brand in Salesfirstsystem
+## 2. The theme from the brand in Sales First System
 
 Read the brand of the run's folder in one `gimc_execute`:
 
@@ -127,7 +127,7 @@ meaning, or an attached element has no relation.
 | `diagrams` | `{ id: { kind: 'pyramid' \| 'flow', parts: [{ id, label }], size? } }`: the reel's diagrams (pyramid: first part is the base) |
 | `beats[]` | the build table of reel-builder, one beat per row: `type`, `seconds` (from the voiceover's word timestamps), `message`, and the fields of its scene type |
 | `voiceover` | file name in `assets/` |
-| `captions` | the voiceover transcript as words: `{ text, startMs, endMs }`, one word per entry (from Salesfirstsystem, ElevenLabs or `npx hyperframes@0.9.61 transcribe`) |
+| `captions` | the voiceover transcript as words: `{ text, startMs, endMs }`, one word per entry (from Sales First System, ElevenLabs or `npx hyperframes@0.9.61 transcribe`) |
 
 The scene types, one per beat; every one but `hook`, `text` and `media` takes an optional `title` (a keyword, never
 the caption sentence) in a title slot that keeps its height, so a cut between two beats does not jump:
@@ -142,7 +142,7 @@ the caption sentence) in a title slot that keeps its height, so a cut between tw
 | `actor-object` | `actor`, `object` (`{ symbol, label, says }`), `objectAt` | figure and object on one ground line at their legend sizes; `says` is a bubble on the figure |
 | `stack` | `items: [{ text, symbol, at }]` | 2–4 items on one left edge, each entering on its cue |
 | `presenter` | `presenter: { frames, fps, from, headTop, backdrop, size } \| { image }`, `card: { text, emphasis } \| { diagram, show, focus }` | talking head in a rounded card below (PNG frames in `assets/frames/<frames>/`, one per 1/fps s), face above the caption band; above it a line or the same diagram, scaled as one picture |
-| `end-card` (`cta`) | `label`, `keyword`, `promise` | "Comment KEYWORD" typed into a field; the keyword of the reply campaign in Salesfirstsystem; the logo in the brand slot (3 columns, column 1, bottom of the content) |
+| `end-card` (`cta`) | `label`, `keyword`, `promise` | "Comment KEYWORD" typed into a field; the keyword of the reply campaign in Sales First System; the logo in the brand slot (3 columns, column 1, bottom of the content) |
 
 An element no scene type covers is a new scene type in `build.mjs` (section 6), never a component of its own with
 pixel coordinates; one outside a scene type only with a reason in the storyboard, placed on an anchor cell
@@ -238,7 +238,7 @@ report names them by it.
    (h264, 1080×1920, 30 fps). The length follows the beats. Confirm with
    `ffprobe -v error -show_entries stream=codec_name,width,height:format=duration out/reel.mp4`.
 4. **Watch the render:** the `--video` sheet (section 4, step 5), then as reel-builder describes (a frame
-   strip at about 12 fps, and the whole video). reel-builder attaches the mp4 to its concept in Salesfirstsystem.
+   strip at about 12 fps, and the whole video). reel-builder attaches the mp4 to its concept in Sales First System.
 
 ## 6. Changing or adding a component
 
@@ -260,4 +260,4 @@ A new component follows the same rules:
   `fontStack()`. Escape every text with `esc()`.
 - Files in `assets/` with a relative path (`assets/x.jpg`); a `<video>` is timed itself and `muted`.
 - A component that should help every company belongs in this skill: tell the user it can be added to the
-  Salesfirstsystem plugin instead of only changing the local copy.
+  Sales First System plugin instead of only changing the local copy.
