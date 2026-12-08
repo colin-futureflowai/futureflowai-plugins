@@ -20,7 +20,7 @@ metadata:
 > **Sales First System skill.** Call it "the Sales First System Social Ads skill" in the user's language.
 >
 > **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
-> `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
+> `gimc_search`); do a step in one execute and return only what you need. Examples: `canvas`, references/code-mode.md.
 
 A boost turns a post that went out through Sales First System into an ad. It costs the company real money, so the rules are strict:
 you **propose**, a person **decides**. A proposal commits nothing and calls no platform; in Sales First System (Socials →
@@ -85,7 +85,7 @@ async () => {
 
 ## 4. Put it on Sales First System
 
-Follow `gimc-canvas`. A proposal you make for a post that has a card: one short `note` on that card's board, frame
+Follow `canvas`. A proposal you make for a post that has a card: one short `note` on that card's board, frame
 "Publicatie", with the goal, budget and reason, `skill: "social-ads"` and a `derived` line from the post card.
 Results of a boost belong with the numbers of the post (the `social-insights` skill).
 

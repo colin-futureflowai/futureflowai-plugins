@@ -94,7 +94,7 @@ a poster in a VM and puts them on a **new video card** on the board. Nothing to 
      and `--brand-color-*`, `--brand-font-*`). With the starter set `theme.css` to `brand/brand.css` and name the
      brand fonts with `files: []`. A brand without letters fails the render: set them first with `brandbook`.
      GSAP is at `vendor/gsap.min.js` (and `gimc/gsap.min.js`); `brand/`, `vendor/` and `gimc/` are Sales First System's.
-   - **Media:** images and video are not sent as bytes: upload them as `gimc-canvas` (media) says and list them in
+   - **Media:** images and video are not sent as bytes: upload them as `canvas` (media) says and list them in
      `assets` as `{ "path": "assets/clip.mp4", "ref": { "item_id": "<card id>" } }`. **No URLs** anywhere.
    - **Size:** one `gimc_execute` takes at most 20,000 characters of code. A bigger composition goes in parts on one
      concept: `gimc.canvas_draft_reel` with the first part (`index.html` must be there), then
@@ -209,11 +209,11 @@ the filesystem for a key or read another product's `.env` — if you don't have 
 
 ## Put it on Sales First System
 
-When the work above is done, put the result on the Sales First System canvas. Follow the `gimc-canvas` skill for how.
+When the work above is done, put the result on the Sales First System canvas. Follow the `canvas` skill for how.
 
 - Create the card(s) with kind `video` in frame "Eindvideo", with `skill: "reel-builder"` and the `run_id` of this run.
 - If this work came from a card on the board, draw a line with relation `structure_clone` from that source card to the new card(s).
-- The result has media (video): upload it as described in `gimc-canvas` (media) and attach it to the card.
+- The result has media (video): upload it as described in `canvas` (media) and attach it to the card.
 - Music for an Instagram Reel comes from Sales First System, never from an outside library: find tracks with `gimc.social_search_audio` (trending, or by mood with `q`), recommend 2–3 with a reason, and put the choice on the post as `options.instagram.audio` (`audioId`, `title`, `artist`, `audioVolume`, `videoVolume`) when scheduling with `content-planning`. Music works only on a Reel and needs an account connected via Facebook; never keep `preview_url`. A person confirms the scheduling.
 
   ```js
@@ -238,7 +238,7 @@ When the work above is done, put the result on the Sales First System canvas. Fo
 - Render the video in Sales First System with `gimc.canvas_render_reel` and follow `gimc.canvas_render_status` to done (reel-builder, "Render in Sales First System"): that makes the video card with mp4 and poster itself, so there is nothing to upload. Render locally with Hyperframes (video-components, pinned at hyperframes@0.9.61) only when the user asks for it or the tool is not there, and say so. Use paid video services (for example Seedance or Runway) only when the user explicitly asks for it.
 - Then close in the chat with 1–3 sentences: what is ready, on which board or card, the link (`app_url` from the answer) and what the user can do now. Don't repeat in the chat what is on the canvas (no card texts, no list of titles), unless the user asks for the text there.
 - Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, Sales First System data or a source you name; anything else is marked "aanname" on the card.
-- In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `gimc-canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `gimc-canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`gimc-canvas` §4).
+- In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`canvas` §4).
 
 ```js
 async () => {
@@ -251,7 +251,7 @@ async () => {
   if (inbox.tasks.length || inbox.notes.length) return { board_id: board.id, inbox: {
     tasks: inbox.tasks.map(t => ({ task_id: t.id, item_id: t.item_id, instruction: t.instruction })),
     notes: inbox.notes.map(n => ({ comment_id: n.comment_id, item_id: n.item_id, body: n.body.slice(0, 200) })),
-  } } // pick these up first (gimc-canvas §4), then run this again
+  } } // pick these up first (canvas skill §4), then run this again
   const { next_free } = await gimc.canvas_board_overview({ board_id: board.id })
   const run_id = 'RUN_ID', skill = 'reel-builder'
   const r = await gimc.canvas_create_items({ board_id: board.id, items: [
@@ -262,4 +262,4 @@ async () => {
 }
 ```
 
-- If the canvas fails (no connection, no rights, a refused upload such as `CONNECT tunnel failed, response 403`), finish the work anyway, give the result in the chat and say in one sentence that the canvas was skipped and why, in plain words without status codes or tool names (for example: "Inplannen lukte niet: er is nog geen Instagram-account gekoppeld (Socials → Accounts)."). For a refused upload, point to `gimc-canvas`. The canvas never blocks this skill.
+- If the canvas fails (no connection, no rights, a refused upload such as `CONNECT tunnel failed, response 403`), finish the work anyway, give the result in the chat and say in one sentence that the canvas was skipped and why, in plain words without status codes or tool names (for example: "Inplannen lukte niet: er is nog geen Instagram-account gekoppeld (Socials → Accounts)."). For a refused upload, point to `canvas`. The canvas never blocks this skill.

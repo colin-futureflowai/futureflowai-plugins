@@ -20,7 +20,7 @@ metadata:
 > **Sales First System skill.** Call it "the Sales First System Builds skill" in the user's language.
 >
 > **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
-> `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
+> `gimc_search`); do a step in one execute and return only what you need. Examples: `canvas`, references/code-mode.md.
 
 You design the piece yourself, in the brand of the folder, and Sales First System turns it into a card that people can use right
 away: an email they can copy into their mail tool, slides they can download as PNG or ZIP, a post the content

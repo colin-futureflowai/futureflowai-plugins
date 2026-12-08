@@ -22,7 +22,7 @@ message.
 You direct; other skills do the work. Never write a hook, script, caption or schedule rule here that a skill below
 already has.
 
-**Few Sales First System rounds.** Every `gimc.<tool>(…)` below runs inside `gimc_execute` (see `gimc-canvas`, references/code-mode.md).
+**Few Sales First System rounds.** Every `gimc.<tool>(…)` below runs inside `gimc_execute` (see `canvas`, references/code-mode.md).
 Do each phase in as few executes as you can: context, accounts, schedule and media check together (sections 1–2); the
 frames of a phase in one; review and scheduling together (section 6). Return only what you need (ids, counts, short
 lines), never whole lists. Subagents still work one per reel.
@@ -30,7 +30,7 @@ lines), never whole lists. Subagents still work one per reel.
 
 | Step | Skill |
 |---|---|
-| Board, frames, cards, media, folder note | `gimc-canvas` |
+| Board, frames, cards, media, folder note | `canvas` |
 | Last week's numbers | `social-analytics-report` (reads Sales First System insights) |
 | Competitors | `competitor-teardown` |
 | Trends and sounds | `trend-spotter` |
@@ -45,8 +45,8 @@ lines), never whole lists. Subagents still work one per reel.
 Several workspaces: take the `org_id` from the first answer (or the error that lists them) and pass it as `org_id` on
 **every** `gimc_execute` after that, so no inner call fails on the workspace choice.
 
-1. `gimc.canvas_get_context` with `include_inbox: true` (folder the user names, otherwise as `gimc-canvas` §3). Pick up open
-   notes and tasks first, as `gimc-canvas` §4 says.
+1. `gimc.canvas_get_context` with `include_inbox: true` (folder the user names, otherwise as `canvas` §3). Pick up open
+   notes and tasks first, as `canvas` §4 says.
 2. Read the folder note (in the context answer). Look for the block `### Week content (week-planner)` under
    "What the user wants".
 3. `gimc.social_list_accounts`: connected platforms and `publish_policy`. A wanted platform without an account: say once
@@ -57,7 +57,7 @@ Several workspaces: take the `org_id` from the first answer (or the error that l
 
 **Board.** The whole week is one run on the folder's board "In productie" (create it if missing), `run_id`
 `week-<yyyymmdd of Monday>`. The first frame "1 · Weekplan" with a brief card goes on the board right away (first card
-within the first minute, `gimc-canvas` §5), **at `next_free`** from the first execute — never at x 0 / y 0 on a board
+within the first minute, `canvas` §5), **at `next_free`** from the first execute — never at x 0 / y 0 on a board
 that already has work. Every later frame of this run is placed relative to "1 · Weekplan" (sections 3 and 5).
 
 **The first execute** (sections 1 and 2 together; fill in the folder and the Monday/Sunday of the week):
@@ -117,7 +117,7 @@ approval of the week plan. Always go on to section 4 and wait for "ok" before yo
 
 **Save the answer** right after it comes in: `gimc.canvas_update_folder_note` with the whole text and the
 `expected_version` you read. Keep every other line exactly; add or update only this block under "What the user wants"
-(conflict: read again, merge, retry once — `gimc-canvas` folders reference):
+(conflict: read again, merge, retry once — `canvas` folders reference):
 
 ```markdown
 ### Week content (week-planner)
@@ -203,7 +203,7 @@ async () => {
 
 ## 7. Close
 
-The folder note update (`gimc-canvas` §9: where the week is, open work) is the last call of the execute in section 6.
+The folder note update (`canvas` §9: where the week is, open work) is the last call of the execute in section 6.
 Then 1–3 sentences: how many reels are
 waiting for approval, the link to the content calendar (`app_url` of `gimc.canvas_schedule_posts`), and that they approve
 or ask for a change per reel in the agenda. Don't repeat the canvas in the chat.
@@ -225,7 +225,7 @@ subagent does not see this chat. Fill in every `<…>`:
 You make <reel 2 of 3 | the step "Trends"> for the Sales First System week <week> of <company>, with the Sales First System tools
 (gimc_search to find a tool, gimc_execute to run gimc.<tool>(…) in code; few executes, return only what you need).
 Workspace org_id <id> (pass it on every Sales First System call) · board_id <id> · your frame_id <id> · run_id <run_id>.
-Follow the skill <reel-builder | trend-spotter | …> and gimc-canvas. Cards only in your frame, with skill and
+Follow the skill <reel-builder | trend-spotter | …> and canvas. Cards only in your frame, with skill and
 run_id; never a new frame or board, never the folder note, never another frame.
 Draw a derived line from <source card id: the week plan card, or the media card you use> to your result card.
 Input: <the week-plan line: day, time, platform, theme, hook idea, format, tone, CTA keyword, media card ids or
@@ -244,5 +244,5 @@ audioVolume, videoVolume as whole numbers 0–100} or none, cover offsetMs (a fr
 No subagent tool, or it cannot reach Sales First System: do the same briefs yourself, one after another, in the same order. The
 result is the same; it only takes longer.
 
-If a Sales First System tool fails, say what failed in one sentence and go on with what works (`gimc-canvas` hard rule 1). Never
+If a Sales First System tool fails, say what failed in one sentence and go on with what works (`canvas` hard rule 1). Never
 skip step 6 for a reel that is on the board.

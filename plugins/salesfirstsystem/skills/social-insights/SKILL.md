@@ -20,7 +20,7 @@ metadata:
 > **Sales First System skill.** Call it "the Sales First System Social Insights skill" in the user's language.
 >
 > **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
-> `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
+> `gimc_search`); do a step in one execute and return only what you need. Examples: `canvas`, references/code-mode.md.
 
 Sales First System keeps the numbers of every connected social account and post (synced from the platforms once a day, and on
 request). You read them, explain what they mean, and put a short readout on the canvas. You never invent a number: if
@@ -81,7 +81,7 @@ Rules:
 
 ## 4. Put it on Sales First System
 
-Follow `gimc-canvas` for the board itself. A readout is its own small run:
+Follow `canvas` for the board itself. A readout is its own small run:
 
 - Board "Analyses" (a question about the whole account) or "Mijn content" (the numbers of specific posts), in the
   folder the user works in. Frame "Analyse", `skill: "social-insights"`, one `run_id`.

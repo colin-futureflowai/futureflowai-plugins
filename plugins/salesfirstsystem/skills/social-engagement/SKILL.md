@@ -21,7 +21,7 @@ metadata:
 > **Sales First System skill.** Call it "the Sales First System Social Engagement skill" in the user's language.
 >
 > **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
-> `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
+> `gimc_search`); do a step in one execute and return only what you need. Examples: `canvas`, references/code-mode.md.
 
 You help the company answer people on its own posts. You read comments, write reply **drafts**, and prepare reply
 campaigns. You never post in public yourself: a person reads your draft in Sales First System (Socials → Reacties), may change it,
@@ -123,7 +123,7 @@ Tell the user the campaign waits for a person to check it and set it live in Sal
 
 ## 4. Put it on Sales First System
 
-Follow `gimc-canvas` for the board. For a reply round: one `note` card in frame "Reacties" with the post, how many
+Follow `canvas` for the board. For a reply round: one `note` card in frame "Reacties" with the post, how many
 drafts you made and the themes in the comments (no names), `skill: "social-engagement"`. A campaign you set up: one
 `doc` card with the post, keywords, messages and daily maximum. Comments with a recurring question are a content
 idea: suggest one in a sentence.

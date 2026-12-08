@@ -62,7 +62,7 @@ changed only where Sales First System's setup needs it; the rules of this file w
 2. Turn off telemetry and the update check in the shell: `HYPERFRAMES_NO_TELEMETRY=1`,
    `HYPERFRAMES_NO_UPDATE_CHECK=1`, `HYPERFRAMES_SKIP_SKILLS=1`.
 3. Once per machine, `npx hyperframes@0.9.61 browser ensure` installs the headless Chrome it renders with.
-   A sandbox that cannot download it (Cowork): see `gimc-canvas` → references/media.md, "Rendering video
+   A sandbox that cannot download it (Cowork): see `canvas` → references/media.md, "Rendering video
    in a sandbox".
 4. What the CLI does and which of its commands Sales First System uses: [references/cli.md](references/cli.md).
    **Three rules** in Sales First System, because the same composition must also render in a VM without network:

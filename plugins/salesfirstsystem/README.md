@@ -4,7 +4,7 @@
 
 Sales First System is a plugin that brings 54 content skills (hooks, reels, carousels, captions, research and more) and
 Sales First System's own skills together with a connection to your Sales First System workspace. When you ask for it, a skill puts its
-result as a card on your Sales First System canvas, so the whole content process stays in one place. Version 1.24.0.
+result as a card on your Sales First System canvas, so the whole content process stays in one place. Version 1.26.0.
 
 ## Skills at a glance
 
@@ -18,12 +18,13 @@ result as a card on your Sales First System canvas, so the whole content process
 | Engage and outreach | Comments, DMs, collaborations and creators. | `collab-outreach`, `comment-mining`, `creator-outreach`, `dm-script-writer`, `social-engagement` |
 | Brand | The brand and design system of a folder. | `brandbook` |
 | Sales and leads | Finding and enriching leads and turning a good test into a recurring feed. | `leads-apify` |
-| Platform | Working with the platform itself: inbox, calendar, Ads, sequences and approvals. | `gimc-platform` |
-| Hub | Canvas rules and which skill takes the next step | `gimc-canvas` |
+| Automate | Automations as a draft: triggers, steps, own code, approvals with a decision form, testing and debugging. | `automations` |
+| Platform | Working with the platform itself: inbox, calendar, Ads, sequences and approvals. | `platform` |
+| Hub | Canvas rules and which skill takes the next step | `canvas` |
 
 ## What this plugin connects to
 
-- **Sales First System (MCP server)**: `https://app.salesfirstsystem.com/api/mcp`. The `gimc-canvas` skill uses it to read your canvas boards and to
+- **Sales First System (MCP server)**: `https://app.salesfirstsystem.com/api/mcp`. The `canvas` skill uses it to read your canvas boards and to
   create cards, lines and media on them. You sign in with your own Sales First System account the first time; nothing is
   sent before you sign in. The plugin only sends what you ask a skill to put on the canvas: the card text, and media you
   choose to attach. It does not collect anything else and has no analytics of its own.
@@ -50,4 +51,4 @@ Review the permissions each of these services asks for. This plugin never stores
 ## License
 
 MIT. The content skills are the unchanged originals by Ootto with a "Put it on Sales First System" section appended; see
-`LICENSE` and `NOTICE`. The `brandbook` and `gimc-canvas` skills are made by Sales First System.
+`LICENSE` and `NOTICE`. The `brandbook` and `canvas` skills are made by Sales First System.

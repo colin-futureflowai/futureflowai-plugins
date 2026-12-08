@@ -1,6 +1,6 @@
 {
   "name": "salesfirstsystem",
-  "version": "1.24.0",
+  "version": "1.26.0",
   "description": "Deprecated: this plugin has moved. Run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then /plugin uninstall salesfirstsystem@gimc (the old one only).",
   "author": {
     "name": "Sales First System"

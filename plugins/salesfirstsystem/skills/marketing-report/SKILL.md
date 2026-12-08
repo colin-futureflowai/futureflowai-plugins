@@ -20,7 +20,7 @@ metadata:
 > **Sales First System skill.** Call it "the Sales First System Marketing Report skill" in the user's language.
 >
 > **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
-> `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
+> `gimc_search`); do a step in one execute and return only what you need. Examples: `canvas`, references/code-mode.md.
 
 You write the report yourself: layout, headline, findings in plain language, order. **Every number, chart and post in
 it is a canvas-code tag** (`<live-value>`, `<live-chart>`, `<live-post>`, `<live-posts>`, `<live-table>`) that Sales First System
@@ -48,7 +48,7 @@ async () => {
 }
 ```
 
-Pick up open notes and tasks first (`gimc-canvas` §4). `folder_not_found`: ask once which folder.
+Pick up open notes and tasks first (`canvas` §4). `folder_not_found`: ask once which folder.
 
 ## 2. Which setup
 
@@ -72,7 +72,7 @@ and the four presets: [references/setups.md](references/setups.md).
 
 **Save the answer** right after it comes in: `gimc.canvas_update_folder_note` with the whole note text and the
 `expected_version` you read. Keep every other line exactly; add or update only this block under "What the user wants"
-(conflict: read again, merge, retry once; never overwrite — `gimc-canvas` folders reference). Several setups per folder
+(conflict: read again, merge, retry once; never overwrite — `canvas` folders reference). Several setups per folder
 are fine.
 
 ## 3. The period of this run
@@ -183,7 +183,7 @@ The folder's brand applies by itself (`--brand-*` variables); use them for colou
 
 ## 6. Put it on Sales First System (one execute)
 
-Follow `gimc-canvas` for the board. One run, one `run_id` (`rapport-<name>-<to>`):
+Follow `canvas` for the board. One run, one `run_id` (`rapport-<name>-<to>`):
 
 - Board "Analyses" in the folder (create it if missing), or the board the user names; frame
   "Rapport · <name> · <period>" at `next_free`.

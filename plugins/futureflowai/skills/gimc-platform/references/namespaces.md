@@ -4,7 +4,7 @@ Call as `gimc.<tool>(args)` inside `gimc_execute`. Exact arguments: `gimc_search
 
 | Area | Tools | Scope | Notes |
 |---|---|---|---|
-| `messaging` | `gimc.messaging_list_conversations`, `gimc.messaging_get_conversation`, `gimc.messaging_search_messages`, `gimc.messaging_draft_reply`, `gimc.messaging_add_note`, `gimc.messaging_set_status` | `messaging:read`; the last three `messaging:write` (org admin) | Drafts and internal notes only; a human sends. |
+| `messaging` | `gimc.messaging_activity_summary` (counts of agent tasks, active conversations and leads per stage over `period_days`, for your own or assigned call lists; not the canvas tasks), `gimc.messaging_list_conversations`, `gimc.messaging_get_conversation`, `gimc.messaging_search_messages`, `gimc.messaging_draft_reply`, `gimc.messaging_add_note`, `gimc.messaging_set_status` | `messaging:read`; the last three `messaging:write` (org admin) | Drafts and internal notes only; a human sends. |
 | `calendar` | `gimc.calendar_list_appointments` | `calendar:read` | Read the appointments of a lead; no create or change. |
 | `sequences` | `gimc.sequences_describe`, `gimc.sequences_list`, `gimc.sequences_get`, `gimc.sequences_validate`, `gimc.sequences_propose` | `sequences:read`; propose needs `sequences:propose` (org admin) | Describe first, validate, then propose. A human activates. |
 | `ads` | `gimc.ads_describe_fields`, `gimc.ads_gaql`, `gimc.ads_gaql_parallel`, `gimc.ads_get_campaigns`, `gimc.ads_get_ad_groups`, `gimc.ads_get_ads`, `gimc.ads_get_keywords`, `gimc.ads_get_search_terms`, `gimc.ads_get_conversion_actions`, `gimc.ads_get_keyword_ideas`, `gimc.ads_search_geo_targets` | `ads:read` | Read only. People only (OAuth); not for agents. |

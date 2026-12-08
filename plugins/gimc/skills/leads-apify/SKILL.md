@@ -1,6 +1,6 @@
 ---
 name: leads-apify
-description: Find and enrich leads with the company's own Apify account: search actors, run a cheap test, show the result, stage leads for review and turn a good test into a recurring feed that a human switches on. Use when the user says "find leads", "scrape leads", "find companies like these", "enrich this list", "get emails for these websites", "set up a lead feed", "Apify".
+description: Find and enrich leads with the company's own Apify account: search actors, run a cheap test, show the result, stage leads for review and turn a good test into a recurring automation (draft) that an admin puts live. Use when the user says "find leads", "scrape leads", "find companies like these", "enrich this list", "get emails for these websites", "set up a lead feed", "every week new leads", "Apify".
 ---
 
 # Leads with Apify
@@ -21,33 +21,34 @@ Call every tool as `gimc.<tool>(args)` inside `gimc_execute`; general rules (wor
 3. **Test small**: `apify_start_run` with `max_items` 5 to 10, a low `max_cost_usd` and a fresh `idempotency_key` (at least 8 characters, unique per run). The server caps items and cost at the company's limits; you cannot raise them. Follow it with `apify_get_run` until `succeeded`. Figures settle a few minutes after the end, so do not trust cost or counts of a run seconds old.
 4. **Show it compact**: `apify_read_dataset` (25 items max; pick `fields`, use `offset` when `truncated`). Summarise in a few lines: how many, which fields are filled, three examples with names only partly shown if private. Ask: "Is this the kind of lead you want?"
 5. **Adjust or go on**: wrong results: change the input and test again, once. Do not rerun when in doubt; ask.
-6. **Stage**: `apify_list_targets` shows where leads can go (an automation webhook, for example a call list or outreach). Ask which, then `apify_stage_run` with `run_id` and `target_webhook_id`. Only new leads with email or phone go on. With review on (the default) the batch waits in **Beslissingen** for a human; otherwise it goes straight to the webhook. The same run gives the same batch.
-7. **Make it recurring**: when the user is happy, `apify_create_feed` (name, `actor_id`, `input`, `max_items`, `interval_minutes` 60 to 10080, default daily, `target_webhook_id`). Leave `review_mode` out: the company's setting applies (default: check first, leads wait in Beslissingen). Never set `review_mode: "auto"` yourself, not for a feed and not when the user asks you to in chat; that choice is an admin's, made in Koppelingen. **The feed starts off.** Say plainly: "The feed is made and off; an admin switches it on under Koppelingen." Never claim it is running. Change it later with `apify_update_feed` (this switches an active feed off again); check with `apify_list_feeds` and `apify_get_feed`.
+6. **Stage**: `apify_list_targets` shows where leads can go (an automation webhook, for example a call list or outreach). Ask which, then `apify_stage_run` with `run_id` and `target_webhook_id`. Only new leads with email or phone go on. With review on (the default) the batch waits in **Beslissingen** for a human; otherwise it goes straight to the webhook. Pass `review_mode: "check"` to always ask a human, whatever the company's setting; "auto" cannot be chosen here. The same run gives the same batch.
+7. **Make it recurring**: a recurring lead stream is an **automation**, not a feed (feeds are replaced; there is no tool to make or change a feed any more). Follow `automations` and save a draft with trigger `schedule` (interval in minutes, at least 60, or weekly), an own-code block **Leads zoeken** (`apify_start_run` with the tested `actor_id`, `input` and `max_items`, then `ctx.waitFor({ apify_run })`) and an own-code block **Leads klaarzetten** (`apify_stage_run` with that run, the `target_webhook_id` and `review_mode: "check"` unless the user wants the company's setting). **The draft is off.** Say plainly: "The automation is a draft; an admin tests it and puts it live under Automatiseringen." Never claim it is running. Old feeds were turned into such drafts: `apify_list_feeds` and `apify_get_feed` still read them, and `migrated_to_automation_id` points to their automation.
 
-You do not create automations. Delivery always goes through the feed or batch to the customer's own automation; never message a lead yourself.
+Delivery always goes through the batch to the customer's own automation (a webhook); never message a lead yourself. To build that automation as a draft (for example one fixed mail per approved lead), follow `automations`; an admin puts it live.
 
 ## Enrich an existing list
 
-Same steps with a second actor: take the websites or profile URLs from the first run's dataset, feed them as the input of an enrichment actor (website to contact details, for example), test with a handful, show, then stage or put it in a feed. Keep only what the actor returned; do not invent fields.
+Same steps with a second actor: take the websites or profile URLs from the first run's dataset, feed them as the input of an enrichment actor (website to contact details, for example), test with a handful, show, then stage or make it a recurring automation. Keep only what the actor returned; do not invent fields.
 
 ## Spend little
 
-- Test with 5 to 10 items; scale up only in a feed, never by a bigger test.
+- Test with 5 to 10 items; scale up only in an automation, never by a bigger test.
 - One test per input idea. Failed run: read the error, fix once, then ask.
 - Daily limits per company apply (runs and USD); a run over the limit is refused without a call to Apify. Starting with the same `idempotency_key` returns the same run, so a retry does not pay twice.
 
 ## What not to do and what to say
 
 - Put no cookies, tokens, passwords or logins in an input. If an actor needs a login, tell the user and let them decide; do not work around it.
-- Do not raise caps, link or unlink Apify, switch a feed on, or build automations: a human does that in the app.
+- Do not raise caps, link or unlink Apify, or publish an automation: a human does that in the app.
 - Answer `{status: 'approval_pending', ...}`: a proposal waits in Beslissingen; say what it is and stop.
 - Errors come back as a short Dutch sentence plus an HTTP status, with no error code. React to what the sentence says:
   - "Apify is niet gekoppeld" (409): Apify is not linked yet; an admin links the account under Koppelingen.
   - "Dagplafond bereikt" (429): the daily limit of runs or cost is used; say so and offer a smaller test later.
-  - "Items per run is hoogstens …" or "Kostenplafond per run is hoogstens …" (400, feed create or update): lower the number to the company's cap; you cannot raise it. A run is clamped to the caps by the server.
+  - "Items per run is hoogstens …" or "Kostenplafond per run is hoogstens …" (400): lower the number to the company's cap; you cannot raise it. A run is clamped to the caps by the server.
   - "Apify weigert dit token" (400): the linked token no longer works; an admin must link it again.
   - "volledige toegang tot het Apify-account" (400): the actor needs full account access; pick another actor.
   - "lager dan het minimum van deze actor" (400): the cost cap is below the actor's minimum; pick another actor or ask an admin to raise the cap.
+  - "Feeds zijn vervangen door Automatiseringen" (410): feeds no longer exist; build the automation as in step 7.
   - Anything else: report the sentence as it is; invent no result.
 - Leads part off: the `apify_*` tools are not in the catalog; say the part is off.
 - Only an admin of this workspace can start runs through this connection; if refused, name the missing role in one sentence.

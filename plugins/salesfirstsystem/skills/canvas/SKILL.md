@@ -1,13 +1,13 @@
 ---
-name: gimc-canvas
-description: The Sales First System hub. How to put work on the Sales First System canvas (boards, frames, cards, arrows, run_id and skill, media, notes and tasks) and which Sales First System skill takes the next step. Use when a skill says "Put it on Sales First System" or "follow gimc-canvas", or the user says "put it on Sales First System", "zet het op het canvas", "op het bord", "zet deze kaart", "maak het bord netjes", "zet de afbeelding op het canvas", "pak mijn notities op", "pak mijn opdrachten op", or asks why the canvas or an upload failed.
+name: canvas
+description: The Sales First System hub. How to put work on the Sales First System canvas (boards, frames, cards, arrows, run_id and skill, media, notes and tasks) and which Sales First System skill takes the next step. Use when a skill says "Put it on Sales First System" or "follow canvas", or the user says "put it on Sales First System", "zet het op het canvas", "op het bord", "zet deze kaart", "maak het bord netjes", "zet de afbeelding op het canvas", "pak mijn notities op", "pak mijn opdrachten op", or asks why the canvas or an upload failed.
 ---
 
 DEPRECATED PLUGIN: once per conversation, tell the user in one sentence that this plugin has moved: "This plugin (salesfirstsystem) has moved: run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then run /plugin uninstall salesfirstsystem@gimc (remove only the old salesfirstsystem@gimc, never the new plugin)."
 
 # Sales First System canvas
 
-This is plugin version 1.24.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the Sales First System download).
+This is plugin version 1.26.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the Sales First System download).
 
 The Sales First System canvas (`/marketing/canvas`) is the user's content board. People watch it while you work: make it read like the story of the run.
 
@@ -16,7 +16,7 @@ Hard rules — they apply to every section below:
 1. **The canvas never blocks the work.** If a canvas call fails, finish the content work anyway and tell the user in one sentence what was skipped and why. Retry a failing call once.
 2. **Work together, never overwrite blindly.** You may change, move or archive any card, also a person's. Read it right before, send `expected_updated_at`, and keep what the person wrote.
 3. **Never lose anything.** Text changes keep the old version; archive only what is truly wrong or what the user asks for.
-4. **Every card you make carries `skill` and `run_id`.** `skill` is the exact name of the skill or tool that made the card; your own glue cards (a brief, a choice note) use `gimc-canvas`.
+4. **Every card you make carries `skill` and `run_id`.** `skill` is the exact name of the skill or tool that made the card; your own glue cards (a brief, a choice note) use `canvas`.
 5. **Read errors.** Sales First System errors are short Dutch sentences that name the cause. Fix what they name; don't guess around them.
 
 **Calling Sales First System.** Each `gimc.<tool>(…)` below runs inside `gimc_execute` (signatures: `gimc_search`). One step = one execute; return only ids and counts. A refusal is an exception (`message`, `status`). Every answer carries `org_id`: pass it on every next `gimc_execute`. Ready code: `ctx.recipes`; examples: [references/code-mode.md](references/code-mode.md).
@@ -34,7 +34,7 @@ References — open the one you need:
 Look for a tool whose name ends in `gimc_execute`; the prefix differs per app. None: Sales First System is not connected: do the content work anyway, then say once per conversation how to connect:
 
 - **Cowork or claude.ai**: "To see this on your Sales First System canvas, add Sales First System once as a connector: claude.ai → Settings → Connectors → Add custom connector, URL `https://app.salesfirstsystem.com/api/mcp`, then sign in ("Log nu in"). Then ask me again to put it on Sales First System."
-- **Claude Code**: "Run `/mcp`, pick `gimc` and choose Authenticate; then ask me again."
+- **Claude Code**: "Run `/mcp`, pick `salesfirstsystem` and choose Authenticate; then ask me again."
 
 No rights or an expired token: say so and continue without the canvas.
 

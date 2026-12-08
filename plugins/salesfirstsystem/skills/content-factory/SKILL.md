@@ -43,7 +43,7 @@ drives the entire pipeline.
 
 **This runs for REAL by calling the tools directly — it is a harness, not a description.** The creative
 steps (3–6 script/hook/caption) are Claude; the execution steps use the underlying tools, no wrapper:
-- **Step 0 CONNECT (once, at onboarding):** check that **Sales First System** is connected (see `gimc-canvas`), connect
+- **Step 0 CONNECT (once, at onboarding):** check that **Sales First System** is connected (see `canvas`), connect
   the **Apify MCP** (reel teardown/scraping). The render runs in Sales First System (`gimc.canvas_render_reel`); a local Hyperframes
   render (Node 22+, ffmpeg, Chrome) is only needed when the user wants it. If one is
   NOT connected, STOP and ASK the user to connect it — never search for or reuse a key.
@@ -143,11 +143,11 @@ that sounds like you.
 
 ## Put it on Sales First System
 
-When the work above is done, put the result on the Sales First System canvas. Follow the `gimc-canvas` skill for how.
+When the work above is done, put the result on the Sales First System canvas. Follow the `canvas` skill for how.
 
 - Create the card(s) with kind `video` in frame "Eindvideo", with `skill: "content-factory"` and the `run_id` of this run.
 - If this work came from a card on the board, draw a line with relation `derived` from that source card to the new card(s).
-- The result has media (video): upload it as described in `gimc-canvas` (media) and attach it to the card.
+- The result has media (video): upload it as described in `canvas` (media) and attach it to the card.
 - Comment keyword → reply or DM runs in Sales First System, never in an outside tool (no ManyChat, no comment monitor, cron, GitHub Action or `auto_responses.json`): save the rule as a concept with `gimc.social_save_reply_campaign` (keywords, link-free public reply, DM). Before the post is published, pass `item_id` (the post card) and `platform`; Sales First System hangs it on the post once it is live and tells a person, who sets it live. On a published post pass `account_id` and `platform_post_id`.
 
   ```js
@@ -162,7 +162,7 @@ When the work above is done, put the result on the Sales First System canvas. Fo
 
 - Then close in the chat with 1–3 sentences: what is ready, on which board or card, the link (`app_url` from the answer) and what the user can do now. Don't repeat in the chat what is on the canvas (no card texts, no list of titles), unless the user asks for the text there.
 - Facts in a card (numbers, prices, names, dates, claims) come only from the brand, the folder note, Sales First System data or a source you name; anything else is marked "aanname" on the card.
-- In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `gimc-canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `gimc-canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`gimc-canvas` §4).
+- In code mode this is one `gimc_execute` (fill in the CAPITALS; folder and board as `canvas` §3 says). The next step of the same run reuses `frame_id`, or makes the next frame in the same `gimc.canvas_create_items` call. Pass the returned `org_id` on every later `gimc_execute`. `board_not_found`: create that board only when the user asked for it or `canvas` §3 names it as the default, then run again. `inbox`: pick those up first (`canvas` §4).
 
 ```js
 async () => {
@@ -175,7 +175,7 @@ async () => {
   if (inbox.tasks.length || inbox.notes.length) return { board_id: board.id, inbox: {
     tasks: inbox.tasks.map(t => ({ task_id: t.id, item_id: t.item_id, instruction: t.instruction })),
     notes: inbox.notes.map(n => ({ comment_id: n.comment_id, item_id: n.item_id, body: n.body.slice(0, 200) })),
-  } } // pick these up first (gimc-canvas §4), then run this again
+  } } // pick these up first (canvas skill §4), then run this again
   const { next_free } = await gimc.canvas_board_overview({ board_id: board.id })
   const run_id = 'RUN_ID', skill = 'content-factory'
   const r = await gimc.canvas_create_items({ board_id: board.id, items: [
@@ -186,4 +186,4 @@ async () => {
 }
 ```
 
-- If the canvas fails (no connection, no rights, a refused upload such as `CONNECT tunnel failed, response 403`), finish the work anyway, give the result in the chat and say in one sentence that the canvas was skipped and why, in plain words without status codes or tool names (for example: "Inplannen lukte niet: er is nog geen Instagram-account gekoppeld (Socials → Accounts)."). For a refused upload, point to `gimc-canvas`. The canvas never blocks this skill.
+- If the canvas fails (no connection, no rights, a refused upload such as `CONNECT tunnel failed, response 403`), finish the work anyway, give the result in the chat and say in one sentence that the canvas was skipped and why, in plain words without status codes or tool names (for example: "Inplannen lukte niet: er is nog geen Instagram-account gekoppeld (Socials → Accounts)."). For a refused upload, point to `canvas`. The canvas never blocks this skill.

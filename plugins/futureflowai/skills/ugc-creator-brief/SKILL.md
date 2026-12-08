@@ -67,7 +67,7 @@ async () => {
   if (inbox.tasks.length || inbox.notes.length) return { board_id: board.id, inbox: {
     tasks: inbox.tasks.map(t => ({ task_id: t.id, item_id: t.item_id, instruction: t.instruction })),
     notes: inbox.notes.map(n => ({ comment_id: n.comment_id, item_id: n.item_id, body: n.body.slice(0, 200) })),
-  } } // pick these up first (gimc-canvas §4), then run this again
+  } } // pick these up first (canvas skill §4), then run this again
   const { next_free } = await gimc.canvas_board_overview({ board_id: board.id })
   const run_id = 'RUN_ID', skill = 'ugc-creator-brief'
   const r = await gimc.canvas_create_items({ board_id: board.id, items: [

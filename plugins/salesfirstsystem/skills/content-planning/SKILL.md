@@ -14,10 +14,10 @@ argument-hint: "[which cards or board, and when]"
 
 You put dated posts into the Sales First System content calendar and follow them to the platform. The user sees them at
 `/marketing/kalender` (month, week, filter per platform, drag to move) and as a layer in their agenda. Follow
-`gimc-canvas` for the board itself; the short calendar rules are in its reference `references/scheduling.md`.
+`canvas` for the board itself; the short calendar rules are in its reference `references/scheduling.md`.
 
 > **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
-> `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
+> `gimc_search`); do a step in one execute and return only what you need. Examples: `canvas`, references/code-mode.md.
 
 **Be honest about posting.** A post goes to the platform only when the company connected an account for every chosen
 platform **and** the company's rule lets it through (see 2). Then the answer has `at_platform: true` and an empty
@@ -30,7 +30,7 @@ published" before it is.
 - The user names a board ("het bord TEST-Lancering"): `gimc.canvas_get_context`, then `gimc.canvas_list_boards` and
   `gimc.canvas_list_items` on that board. Pick the cards the user means (for "de 3 posts": the post-like cards — social
   posts, reels, carousels, images — not frames, notes or analyses), in board order (top to bottom, left to right).
-- The posts do not exist yet: make them first as cards (follow `gimc-canvas`; a social post card has
+- The posts do not exist yet: make them first as cards (follow `canvas`; a social post card has
   `data.platform` and `data.caption`), then schedule those cards.
 - **Only posts can be scheduled.** Videos, images, carousels, post builds and cards with `data.platform` count as posts;
   an HTML card counts when it has a post format (`1:1`, `4:5`, `9:16`). Notes, scripts, analyses, reports and other

@@ -5,7 +5,7 @@ description: The FutureFlowAI hub. How to put work on the FutureFlowAI canvas (b
 
 # FutureFlowAI canvas
 
-This is plugin version 1.24.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update futureflowai`, or the FutureFlowAI download).
+This is plugin version 1.26.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update futureflowai`, or the FutureFlowAI download).
 
 The FutureFlowAI canvas (`/marketing/canvas`) is the user's content board. People watch it while you work: make it read like the story of the run.
 
@@ -32,7 +32,7 @@ References — open the one you need:
 Look for a tool whose name ends in `gimc_execute`; the prefix differs per app. None: FutureFlowAI is not connected: do the content work anyway, then say once per conversation how to connect:
 
 - **Cowork or claude.ai**: "To see this on your FutureFlowAI canvas, add FutureFlowAI once as a connector: claude.ai → Settings → Connectors → Add custom connector, URL `https://app.futureflowai.app/api/mcp`, then sign in ("Log nu in"). Then ask me again to put it on FutureFlowAI."
-- **Claude Code**: "Run `/mcp`, pick `gimc` and choose Authenticate; then ask me again."
+- **Claude Code**: "Run `/mcp`, pick `futureflowai` and choose Authenticate; then ask me again."
 
 No rights or an expired token: say so and continue without the canvas.
 

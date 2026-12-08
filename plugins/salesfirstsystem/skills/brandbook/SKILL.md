@@ -20,7 +20,7 @@ metadata:
 > **Sales First System skill.** Call it "the Sales First System Brandbook skill" in the user's language.
 >
 > **Sales First System tools run in code:** each `gimc.<tool>(…)` below is a call inside `gimc_execute` (find signatures with
-> `gimc_search`); do a step in one execute and return only what you need. Examples: `gimc-canvas`, references/code-mode.md.
+> `gimc_search`); do a step in one execute and return only what you need. Examples: `canvas`, references/code-mode.md.
 
 You build the brand's **design system** on the Sales First System canvas: calm, specimen-like pages in the brand's own fonts,
 colours and photos, plus real applications. It should feel like the design system Claude Design makes, not like a
@@ -58,7 +58,7 @@ example for the made-up brand "TEST-Studio Noord": [references/brand-example.jso
 8. **Only through the Sales First System tools.** Roep Sales First System nooit aan buiten de Sales First System-tools (geen curl, scripts of tokens). Check
    cards only through Sales First System's render (the plan answer with its contact sheet and findings, `gimc.canvas_plan_status`, or
    `gimc.canvas_render_html_card`); never open them in a local browser and never make your own screenshots.
-9. **The canvas never blocks the work** (see `gimc-canvas`). If Sales First System fails, still give the user the HTML pages as
+9. **The canvas never blocks the work** (see `canvas`). If Sales First System fails, still give the user the HTML pages as
    files and say in one sentence what was skipped.
 
 ## 1. Context — call 1

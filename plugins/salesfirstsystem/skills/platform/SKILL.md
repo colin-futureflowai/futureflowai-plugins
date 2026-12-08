@@ -1,5 +1,5 @@
 ---
-name: gimc-platform
+name: platform
 description: How to work with the Sales First System platform through its MCP server: find tools with gimc_search, run them in code with gimc_execute, which areas exist (messaging, calendar, sequences, Ads, social, billing, skills), what you may and may not do, and how approvals work. Use when the user says "check Sales First System", "look in the inbox", "what's in my pipeline", "draft a reply in Sales First System", "look at my Ads numbers", "use the platform", or a task needs Sales First System data that no other skill covers.
 ---
 
@@ -7,12 +7,12 @@ description: How to work with the Sales First System platform through its MCP se
 
 Sales First System is a high-ticket sales and marketing platform: conversations on WhatsApp, LinkedIn, Instagram and email, calendar, sequences, Google Ads data, social accounts and a content canvas. You reach all of it through two tools whose names end in `gimc_search` and `gimc_execute` (the prefix differs per app). None available: Sales First System is not connected. Say so once and do what you can without it.
 
-Canvas work (boards, cards, posts to plan)? Follow `gimc-canvas`; this skill does not repeat it.
+Canvas work (boards, cards, posts to plan)? Follow `canvas`; this skill does not repeat it.
 
 ## How to call
 
 1. **Find**: `gimc_search` runs a function over `ctx.catalog` (each entry: `name`, `namespace`, `description`, `readOnly`, `destructive`, `proposesOnly`, `declaration`). Example: `async (ctx) => ctx.catalog.filter(t => t.namespace === 'messaging').map(t => t.declaration)`. Ready-made code: `ctx.recipes`. It calls nothing.
-2. **Run**: `gimc_execute` takes an async function; each tool is `await gimc.<tool_name>(args)`. **One step = one execute**: read and write in one script, `Promise.all` for independent reads, return only ids, counts and the few fields you need (the result is capped, so summarise in code, not in your head). Limits, recipes and examples: `gimc-canvas`, `references/code-mode.md`.
+2. **Run**: `gimc_execute` takes an async function; each tool is `await gimc.<tool_name>(args)`. **One step = one execute**: read and write in one script, `Promise.all` for independent reads, return only ids, counts and the few fields you need (the result is capped, so summarise in code, not in your head). Limits, recipes and examples: `canvas`, `references/code-mode.md`.
 3. **Workspaces**: every answer carries `org_id`. Pass it on every next execute. `choose_workspace: true` with a list is a question, not a failure: use the workspace the user named, otherwise ask once.
 
 Areas (the part of the tool name before the first `_`). The tools per area, with scope and what they may do, are in [references/namespaces.md](references/namespaces.md): `messaging`, `calendar`, `sequences`, `ads`, `social`, `canvas`, `billing`, `skills`, `agents`, plus `ext_<slug>__<tool>` for connectors the company added. Always check `gimc_search` for the exact signature; do not guess arguments.
@@ -22,7 +22,7 @@ Areas (the part of the tool name before the first `_`). The tools per area, with
 - **Nothing is sent.** There is no send tool. You write drafts (`gimc.messaging_draft_reply`) and internal notes; a human sends. Never try to reach real leads in another way, and never promise that something went out.
 - **Sequences**: describe, validate, propose. Only a human activates or enrolls.
 - **Public and costly steps** (publishing, approving, replying in public, boosting, going live) need a person's approval. You propose; they decide.
-- **Human-only actions** are not in the catalog for you: building or activating automations, changing contacts, linking accounts, changing agent settings, checkout. If the user asks, say a person does it in the app and name the screen.
+- **Human-only actions** are not in the catalog for you: publishing or activating automations (you may build and test a draft: see `automations`), changing contacts, linking accounts, changing agent settings, checkout. If the user asks, say a person does it in the app and name the screen.
 - Don't post, reply or change anything on a linked account just to test. Read only, unless the user clearly asked.
 - A person's scopes come from their role (messaging and social writing need an org admin); as an agent, yours come from your departments and level. A refusal names the missing scope or role: report it in one sentence.
 
