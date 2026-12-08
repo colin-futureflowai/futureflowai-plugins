@@ -38,7 +38,11 @@ function legacyCopy(from, to, { name, installId, repo }) {
   })
   const readme = resolve(to, 'README.md')
   writeFileSync(readme, `> **Deprecated.** ${message}\n\n` + readFileSync(readme, 'utf8'))
-  const skill = resolve(to, 'skills/gimc-canvas/SKILL.md')
+  // De hubskill heet gimc-canvas bij FutureFlowAI en canvas bij een partner: neem de naam uit wat gebouwd is.
+  const skills = resolve(to, 'skills')
+  const hubs = readdirSync(skills).filter((d) => /\/plugin marketplace update/.test(readFileSync(resolve(skills, d, 'SKILL.md'), 'utf8')))
+  if (hubs.length !== 1) throw new Error(`${name}: verwacht precies één hubskill met "/plugin marketplace update", gevonden: ${hubs.join(', ') || 'geen'}`)
+  const skill = resolve(skills, hubs[0], 'SKILL.md')
   let text = readFileSync(skill, 'utf8').replace(/\/plugin marketplace update [a-z0-9-]+/, '/plugin marketplace update gimc')
   text = text.replace(/\n\n# /, `\n\nDEPRECATED PLUGIN: once per conversation, tell the user in one sentence that this plugin has moved: "${message}"\n\n# `)
   writeFileSync(skill, text)
