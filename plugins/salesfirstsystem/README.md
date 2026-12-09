@@ -4,7 +4,7 @@
 
 Sales First System is a plugin that brings 54 content skills (hooks, reels, carousels, captions, research and more) and
 Sales First System's own skills together with a connection to your Sales First System workspace. When you ask for it, a skill puts its
-result as a card on your Sales First System canvas, so the whole content process stays in one place. Version 1.26.0.
+result as a card on your Sales First System canvas, so the whole content process stays in one place. Version 1.27.0.
 
 ## Skills at a glance
 
@@ -16,7 +16,7 @@ result as a card on your Sales First System canvas, so the whole content process
 | Plan and publish | Approval, the content calendar and posting at the platform. | `content-planning`, `social-ads`, `week-planner` |
 | Measure | Numbers, audits, readouts and retrospectives. | `analytics-readout`, `bio-profile-optimizer`, `content-audit`, `launch-retrospective`, `marketing-report`, `profile-conversion-audit`, `reel-analyzer`, `social-analytics-report`, `social-insights` |
 | Engage and outreach | Comments, DMs, collaborations and creators. | `collab-outreach`, `comment-mining`, `creator-outreach`, `dm-script-writer`, `social-engagement` |
-| Brand | The brand and design system of a folder. | `brandbook` |
+| Brand | The brand and design system of a folder. | `brandbook`, `style-extractor` |
 | Sales and leads | Finding and enriching leads and turning a good test into a recurring feed. | `leads-apify` |
 | Automate | Automations as a draft: triggers, steps, own code, approvals with a decision form, testing and debugging. | `automations` |
 | Platform | Working with the platform itself: inbox, calendar, Ads, sequences and approvals. | `platform` |
@@ -36,12 +36,14 @@ result as a card on your Sales First System canvas, so the whole content process
 The content skills are based on claude-content-skills and describe optional tools. They only call these when you connect
 them and ask for that step, and they stop and ask you first if a connection is missing:
 
-- Apify, for tearing down and scraping reels and posts (`content-factory`, `reel-analyzer`).
+- Apify, for tearing down and scraping reels and posts (`content-factory`, `reel-analyzer`) and for fetching a post, reel
+  or ad whose style is measured (`style-extractor`).
 - Composio, as an Instagram connector to read your own posts, comments and insights (`content-research`,
   `analytics-readout`, `content-audit`). Posting and reply campaigns go through Sales First System.
 - Runway (Seedance image-to-video) for acting beats in a reel, billed in your own Runway credits (`reel-builder`).
 - Hyperframes (Apache-2.0, pinned at 0.9.61), Chrome and ffmpeg, which run on your own machine to render video
-  (`video-components`). Hyperframes needs no licence per render; its animation library GSAP falls under
+  (`video-components`); Node, Chrome and ffmpeg also measure a source's style (`style-extractor`, its own
+  `scripts/measure.mjs`, it opens the page you ask for and what that page loads, all through a guard that refuses private addresses). Hyperframes needs no licence per render; its animation library GSAP falls under
   GreenSock's Standard "no charge" License (free, also commercially, but not open source).
 - Research sources through `agent-reach`: Twitter/X, Reddit, YouTube, LinkedIn, GitHub and RSS
   feeds, optionally with Exa, Jina, Groq or OpenAI for search and transcription.

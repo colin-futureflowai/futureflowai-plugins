@@ -11,19 +11,19 @@
       "name": "futureflowai",
       "source": "./plugins/futureflowai",
       "description": "Content skills that put their result on the FutureFlowAI canvas",
-      "version": "1.26.0"
+      "version": "1.27.0"
     },
     {
       "name": "salesfirstsystem",
       "source": "./plugins/salesfirstsystem",
       "description": "Deprecated: this plugin has moved. Run /plugin marketplace add colin-futureflowai/salesfirstsystem-plugins and /plugin install salesfirstsystem@salesfirstsystem, then /plugin uninstall salesfirstsystem@gimc (the old one only).",
-      "version": "1.26.0"
+      "version": "1.27.0"
     },
     {
       "name": "gimc",
       "source": "./plugins/gimc",
       "description": "Deprecated: this plugin has moved. Run /plugin marketplace add colin-futureflowai/futureflowai-plugins and /plugin install futureflowai@futureflowai, then /plugin uninstall gimc@gimc (the old one only).",
-      "version": "1.26.0"
+      "version": "1.27.0"
     }
   ]
 }

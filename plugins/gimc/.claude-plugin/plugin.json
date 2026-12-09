@@ -1,6 +1,6 @@
 {
   "name": "gimc",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "description": "Deprecated: this plugin has moved. Run /plugin marketplace add colin-futureflowai/futureflowai-plugins and /plugin install futureflowai@futureflowai, then /plugin uninstall gimc@gimc (the old one only).",
   "author": {
     "name": "FutureFlowAI"

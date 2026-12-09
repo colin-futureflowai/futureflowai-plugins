@@ -7,7 +7,7 @@ DEPRECATED PLUGIN: once per conversation, tell the user in one sentence that thi
 
 # FutureFlowAI canvas
 
-This is plugin version 1.26.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the FutureFlowAI download).
+This is plugin version 1.27.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the FutureFlowAI download).
 
 The FutureFlowAI canvas (`/marketing/canvas`) is the user's content board. People watch it while you work: make it read like the story of the run.
 
@@ -15,23 +15,23 @@ Hard rules — they apply to every section below:
 
 1. **The canvas never blocks the work.** If a canvas call fails, finish the content work anyway and tell the user in one sentence what was skipped and why. Retry a failing call once.
 2. **Work together, never overwrite blindly.** You may change, move or archive any card, also a person's. Read it right before, send `expected_updated_at`, and keep what the person wrote.
-3. **Never lose anything.** Text changes keep the old version; archive only what is truly wrong or what the user asks for.
+3. **Never lose anything.** Text changes keep the old version; archive only what is wrong or what the user asks.
 4. **Every card you make carries `skill` and `run_id`.** `skill` is the exact name of the skill or tool that made the card; your own glue cards (a brief, a choice note) use `gimc-canvas`.
 5. **Read errors.** FutureFlowAI errors are short Dutch sentences that name the cause. Fix what they name; don't guess around them.
 
 **Calling FutureFlowAI.** Each `gimc.<tool>(…)` below runs inside `gimc_execute` (signatures: `gimc_search`). One step = one execute; return only ids and counts. A refusal is an exception (`message`, `status`). Every answer carries `org_id`: pass it on every next `gimc_execute`. Ready code: `ctx.recipes`; examples: [references/code-mode.md](references/code-mode.md).
 
-References — open the one you need:
+References:
 
 - [references/layout.md](references/layout.md) — tidy-board principles, sizes, frames, lines, plans.
-- [references/media.md](references/media.md) — uploads, posters, carousels, Cowork network and render workarounds.
+- [references/media.md](references/media.md) — uploads, posters, carousels, Cowork workarounds.
 - [references/folders.md](references/folders.md) — matching folder names, creating a folder, writing the folder note.
 - [references/notes-and-tasks.md](references/notes-and-tasks.md) — the inbox, notes, tasks, replies, changing a person's card.
 - [references/scheduling.md](references/scheduling.md) — the FutureFlowAI content calendar.
 
 ## 1. Check the connection
 
-Look for a tool whose name ends in `gimc_execute`; the prefix differs per app. None: FutureFlowAI is not connected: do the content work anyway, then say once per conversation how to connect:
+Look for a tool whose name ends in `gimc_execute` (prefix differs per app). None: FutureFlowAI is not connected; do the work anyway and say once per conversation how to connect:
 
 - **Cowork or claude.ai**: "To see this on your FutureFlowAI canvas, add FutureFlowAI once as a connector: claude.ai → Settings → Connectors → Add custom connector, URL `https://app.futureflowai.app/api/mcp`, then sign in ("Log nu in"). Then ask me again to put it on FutureFlowAI."
 - **Claude Code**: "Run `/mcp`, pick `futureflowai` and choose Authenticate; then ask me again."
@@ -61,6 +61,7 @@ Boards live in folders (per client or campaign). **All steps of a run stay on on
 | Analyse, Rapport | Analyses |
 | Hooks, Script, Tekst in beeld, Shotlist, Cover, Eindvideo, Clips, Carrousel, Stories, Publicatie, CTA, Profiel, Outreach, Opvolging, Reacties, Briefing, Bouwwerken | In productie |
 | Brandbook | Brandbook |
+| Stijl | Stijl · <source> |
 
 Numbers of a published post: own run, on "Mijn content". Fitting board missing: create only that one. Seed the default boards (`gimc.canvas_seed_default_boards`) only when asked or in a brand-new workspace. Always pass `folder_id` to board tools. A new folder only for a new client or campaign ([folders.md](references/folders.md)).
 
@@ -68,7 +69,7 @@ Numbers of a published post: own run, on "Mijn content". Fitting board missing: 
 
 ## 4. Check the inbox
 
-Before you place anything, at the start of every turn with canvas work, and between steps of a long run: `include_inbox: true` in the context call, or `gimc.canvas_inbox` (with `board_id` on one board). Empty: go on silently. Otherwise ([notes-and-tasks.md](references/notes-and-tasks.md)):
+Before placing anything, at the start of every turn with canvas work and between steps of a long run: `include_inbox: true` in the context call, or `gimc.canvas_inbox` (with `board_id` on one board). Empty: go on silently. Otherwise ([notes-and-tasks.md](references/notes-and-tasks.md)):
 
 - A task → `gimc.canvas_claim_task`, do it, `gimc.canvas_complete_task` with the new card.
 - A note → reply first with `gimc.canvas_add_comment` ("Opgepakt: …"), do the work, put a new card with a line to the noted card. A note without a request ("mooi!") gets a short reply; in doubt, ask.
@@ -85,7 +86,7 @@ The board reads left to right like the run: one frame per step, its cards in a g
 
 **First card within the first minute.** Before you start the actual work, create the board's first frame ("1 · Brief") with a brief or plan card (what you will make, for whom, the steps) in one `gimc.canvas_create_items` call. Do it in a short or "test" run too. Then each step goes on the board when done. Never save all cards for the end: people watch the board.
 
-**Frames.** The board overview gives `next_free` and every frame with a `free_spot`. Each step gets a frame (kind `frame`) titled with the frame name from the skill's "Put it on FutureFlowAI" section, numbered in a run ("1 · Brief", "2 · Hooks"), with the run's `run_id` and the step's `skill`. Reuse a frame with that title in the run (`frame_id`); otherwise the first frame at `next_free` and every next one 260 px to the right; FutureFlowAI fits frames to their cards; tidy-board principles: [layout.md](references/layout.md).
+**Frames.** The board overview gives `next_free` and every frame with a `free_spot`. Each step gets a frame (kind `frame`) titled with the frame name from the skill's "Put it on FutureFlowAI" section, numbered in a run ("1 · Brief", "2 · Hooks"), with the run's `run_id` and the step's `skill`. Reuse a frame with that title in the run (`frame_id`); otherwise the first frame at `next_free` and every next one 260 px to the right; FutureFlowAI fits frames to their cards ([layout.md](references/layout.md)).
 
 **Cards.** Create them with `frame_id` and no x/y: FutureFlowAI finds a free spot and nothing overlaps.
 
@@ -120,6 +121,7 @@ A card is the anchor of a piece of content:
 |---|---|
 | Make it (research, hooks, script, reel, caption, …) | the content skill itself |
 | Brand and design system of a folder | `brandbook` |
+| Taste of a source (a reference, not the brand); build "in the style of" it | `style-extractor` |
 | A ready-to-use email, carousel, post, story | `canvas-builds` |
 | Ask for approval, plan it, put it at the platform, follow its status | `content-planning` |
 | Numbers of accounts and posts | `social-insights` |
@@ -127,9 +129,9 @@ A card is the anchor of a piece of content:
 | Boosts and ad budget | `social-ads` |
 | Comments, reply drafts, reply campaigns | `social-engagement` |
 
-Approval is a person's decision on the card, with a comment. You can ask for it, never give it. Whether a planned post goes to the platform is FutureFlowAI's call: the answer says `at_platform`; otherwise it waits in the calendar for a person.
+Approval is a person's decision on the card, with a comment: you can ask for it, never give it. FutureFlowAI decides whether a planned post goes to the platform (the answer says `at_platform`); otherwise it waits in the calendar.
 
 ## 9. When you are done
 
 1. **Update the folder note** once, if a next session needs something new: where things are, decisions, open work, what the user wants. Keep what people wrote, add your lines, and call `gimc.canvas_update_folder_note` with the whole text and the `expected_version` you read. Short; no transcripts, no personal data. On a conflict, read again, merge, retry once — never overwrite ([references/folders.md](references/folders.md)).
-2. **Close with one to three sentences, never the content again**: what is ready on which `folder › board › frame`, the link (`app_url` from the answer) and what the user can do now. Paste card text in the chat only when the user asks for it there, or when the canvas failed (then say so).
+2. **Close with one to three sentences, never the content again**: what is ready on which `folder › board › frame`, the link (`app_url` from the answer) and what the user can do now. Paste card text only when the user asks or the canvas failed (then say so).
