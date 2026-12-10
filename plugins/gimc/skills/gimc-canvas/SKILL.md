@@ -7,7 +7,7 @@ DEPRECATED PLUGIN: once per conversation, tell the user in one sentence that thi
 
 # FutureFlowAI canvas
 
-This is plugin version 1.28.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the FutureFlowAI download).
+This is plugin version 1.29.0. If `plugin_info` is available, compare its `version` with this one once per conversation and, if it is newer, tell the user in one sentence that an update is ready (`/plugin marketplace update gimc`, or the FutureFlowAI download).
 
 The FutureFlowAI canvas (`/marketing/canvas`) is the user's content board. People watch it while you work: make it read like the story of the run.
 
@@ -25,7 +25,7 @@ References:
 
 - [references/layout.md](references/layout.md) — tidy-board principles, sizes, frames, lines, plans.
 - [references/media.md](references/media.md) — uploads, posters, carousels, Cowork workarounds.
-- [references/folders.md](references/folders.md) — matching folder names, creating a folder, writing the folder note.
+- [references/folders.md](references/folders.md) — the folder tree, your reach, matching names, the note.
 - [references/notes-and-tasks.md](references/notes-and-tasks.md) — the inbox, notes, tasks, replies, changing a person's card.
 - [references/scheduling.md](references/scheduling.md) — the FutureFlowAI content calendar.
 
@@ -63,7 +63,7 @@ Boards live in folders (per client or campaign). **All steps of a run stay on on
 | Brandbook | Brandbook |
 | Stijl | Stijl · <source> |
 
-Numbers of a published post: own run, on "Mijn content". Fitting board missing: create only that one. Seed the default boards (`gimc.canvas_seed_default_boards`) only when asked or in a brand-new workspace. Always pass `folder_id` to board tools. A new folder only for a new client or campaign ([folders.md](references/folders.md)).
+Numbers of a published post: own run, on "Mijn content". Fitting board missing: create only that one. Seed the default boards (`gimc.canvas_seed_default_boards`) only when asked or in a workspace without boards. Always pass `folder_id` to board tools. A new folder only for a new client or campaign ([folders.md](references/folders.md)).
 
 **Folder notes are memory**: read them at the start (in the context answer, or `gimc.canvas_get_folder_note` with `with_parents: true`; the nearest note wins) and write once at the end (section 9).
 

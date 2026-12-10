@@ -68,7 +68,7 @@ example for the made-up brand "TEST-Studio Noord": [references/brand-example.jso
 client folder. Ids win when you have them: `org_id`, the client's `folder_id` (or the `board_id` of their Brandbook
 board). No workspace match (or several workspaces and none named): `choose_workspace: true` with a list: pick the
 one the user named, otherwise ask once and call again. `folder_not_found` or `folder_matches` in the answer: the
-context is the default folder; pick the client folder from `folders`/`folder_matches` as below. The answer
+context is the default folder (Marketing, or your own folder as an agent); pick the target folder from `folders`/`folder_matches` as below. The answer
 gives `folders` (every active folder: `id`, `name`, `parent_id`), the folder path, every folder note up the chain
 (nearest wins), the existing brand (`brand`, with `inherited_from` when it comes from a parent folder), the
 folder's boards and the inbox.
@@ -76,12 +76,21 @@ folder's boards and the inbox.
 - **`org_id` on every later call.** The answer names the workspace (`workspace.org_id`). Pass that `org_id` on
   every Sales First System call after call 1 (`gimc.canvas_set_brand`, uploads, the plan, a render): without it a call can fail or land
   in another workspace.
-- **Pick the client folder from `folders`** (match the company name). Not there: `gimc.canvas_create_folder`, once.
+- **Pick the target folder from `folders`.** Two cases:
+  - **The workspace's own brand (the company's house style, the usual case):** the top folder (the *hoofdmap*: the
+    folder in `folders` with `parent_id: null`, named after the company). Never Marketing: every folder below the top
+    folder, Marketing and Sales included, inherits a brand set there, and a brand set on Marketing stays out of Sales and
+    of every other folder. Marketing only gets a brand of its own when the user explicitly wants Marketing to differ.
+    Put the Brandbook board in the same folder.
+  - **A client's brand (you work for several clients):** the client's folder (match the name). Not there:
+    `gimc.canvas_create_folder` with `parent_id` (Marketing or the folder the user names), once.
 - **Board:** the plan targets `board: { folder_id, name: "Brandbook" }`; Sales First System reuses that board or creates it. Is
   there already a "Brandbook" board in `boards` (an earlier brandbook), name the new one "Brandbook v2" (v3, …):
   the old board stays as it was, and the new board is empty, so the coordinates below fit.
 - An existing brand: start from it and change only what is new. Its `version` is your `expected_version` — but only
-  when `inherited_from` is null; an inherited brand means this folder has none yet (`expected_version: 0`).
+  when `inherited_from` is null; an inherited brand means this folder has none yet (`expected_version: 0`). Existing
+  workspaces had their house style on Marketing; it was copied to the top folder as version 1, so on the top folder you
+  usually start from that copy.
 
 ## 2. Gather (your own tools)
 

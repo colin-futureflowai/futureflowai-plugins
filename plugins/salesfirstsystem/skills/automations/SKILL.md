@@ -45,7 +45,7 @@ Always start with `automations_describe_elements` (`section: "overview"`), then 
 
 1. **Ask what it should do** in one round: when it starts, what it does, who decides, what goes out and through which mailbox or account.
 2. **Read the building blocks** (`automations_describe_elements`), and existing automations with `automations_list` / `automations_get` so you do not build a duplicate.
-3. **Save a draft**: `automations_save_draft` with the whole `definition` (no `automation_id` for a new one). Every later save of the same draft passes the returned `automation_id` and `draft_updated_at` (as `expected_draft_updated_at`); a conflict means someone else changed it, read it again with `automations_get`.
+3. **Save a draft**: `automations_save_draft` with the whole `definition` (no `automation_id` for a new one). Every later save of the same draft passes the returned `automation_id` and `draft_updated_at` (as `expected_draft_updated_at`); a conflict means someone else changed it, read it again with `automations_get`. An automation sits in a folder: pass `folder_id` (the folder the work belongs to; left out it goes to the top folder, `null` moves it back there) and `automations_list` takes `folder_id` to list one folder with everything below it. When you work as an agent or inside an automation, only folders in your own reach are allowed (see `canvas`, references/folders.md).
 4. **Fix every issue**: the save returns `issues` (errors, with a path) and `warnings`; `automations_validate` uses exactly the rules of the editor and of publishing. Repeat until `valid` is true.
 5. **Approval with an own form**: build the spec, check it with `automations_form_validate` (with `automation_id` and `step_id` it uses that step's sample values). **Show the `preview_text` to the user** and adjust until they like it; then `automations_set_approval`.
 6. **Test**: `automations_test_run`. Own code really runs, but every write runs dry; fixed blocks never run (sending never happens); approvals show their form with test data and the test goes on with the first outcome that continues (or pass `approval_outcomes`). Nothing is stored as a run. The one exception: an Apify run started in own code really starts, within the company's limits. For a per-contact trigger pass `person_id` of a contact with the label Test, or leave it out for a made-up test contact. A `paused` step waits on Apify or minutes: test again later with the same `test_id`.
@@ -102,7 +102,7 @@ Take the exact tool arguments from `section: "code_tools"` and the tool's own de
 
 ## What you never do
 
-- Publish, switch on, pause, archive or switch test mode off: an admin does that in the app and becomes the activator.
+- Publish, switch on, pause, archive or switch test mode off: an admin does that in the app and becomes the activator. The status (on, paused, archived, back to draft) is its own action, `automations.status.set`, for an admin in the app only; there is no tool for it.
 - Send from own code, or send anything while testing.
 - Replace a tool that the test refused (outside your rights) with fixed or made-up data: keep the tool and report the refusal; an admin's run has its own rights.
 - Change contacts or appointments: read them, or propose a change.

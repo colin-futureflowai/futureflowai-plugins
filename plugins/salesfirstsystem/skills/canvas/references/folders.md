@@ -1,17 +1,23 @@
 # Folders and folder notes
 
-Boards live in folders, usually one per client or campaign, and folders can hold folders. Every folder has one markdown note: its memory, read by you at the start of work and updated at the end of a run, like a CLAUDE.md per directory. People can read and edit the note in Sales First System too.
+Folders are the main structure of a workspace. Each workspace has one tree: a top folder (the *hoofdmap*, named after the company; the one folder without a parent), with the departments Marketing and Sales directly under it and any folders people add below. A folder holds more than boards: documents, automations, leadflows and chats live in folders too, and people see all of it on the folder screen in Sales First System (`/mappen/<folder_id>`). The canvas tools below touch boards, notes and the brand of a folder. Folders themselves are core: they exist whether or not the canvas is switched on. There is no marketing-only area any more; `area` (`'marketing'` or `'sales'`) is deprecated, filters nothing and stays only so old plugins keep working: never pass it, pass a `folder_id` or `parent_id`.
+
+Every folder has one markdown note: its memory, read by you at the start of work and updated at the end of a run, like a CLAUDE.md per directory. People can read and edit the note in Sales First System too.
 
 ## What you get from the tools
 
-- `gimc.canvas_list_folders` (optional `parent_id`: only the subfolders of that folder, `null` only the top level): each folder has `folder_id`, `path` ("Content › Client X › Launch", separated by ` › `), `board_count`, `folder_count` and `note_version`.
+- `gimc.canvas_list_folders` (optional `parent_id`: only the subfolders of that folder, `null` only the top folder itself, the one without a parent; Marketing and Sales are `parent_id` = the top folder's `folder_id`): each folder has `folder_id`, `path` ("Acme › Marketing › Client X › Launch", separated by ` › `), `board_count`, `folder_count` and `note_version`.
 - Boards carry `folder_id` and `folder_path`. Pass `folder_id` to `gimc.canvas_list_boards`, `gimc.canvas_create_board`, `gimc.canvas_update_board` (moves the board) and `gimc.canvas_seed_default_boards`.
-- `gimc.canvas_create_folder`: `name` (1–60 characters), optional `parent_id`, `seed_defaults`. Without `parent_id` the folder goes under the default folder, which is named after the company.
-- `gimc.canvas_update_folder` renames or moves a folder. Archiving a folder is for people only.
+- `gimc.canvas_create_folder`: `name` (1–60 characters), optional `parent_id`, `seed_defaults`. Always pass `parent_id`. Only for old callers does a missing `parent_id` mean "under Marketing"; `parent_id: null` puts the folder directly under the top folder.
+- `gimc.canvas_update_folder` renames or moves a folder. Archiving a folder is for people only. Content of an archived folder stays where it is and counts as part of the first active folder above it; nothing is rewritten.
+
+## Your reach
+
+A person (also through OAuth) reaches every folder. As an agent or automation your reach is a part of the tree: the folder of your task, otherwise the start folder of the agent, otherwise the whole tree; an automation works in the folder it sits in. Without `folder_id` or `board_id`, `gimc.canvas_get_context` starts in your own folder. Something outside your reach is refused with a short Dutch sentence (or reads as not found): do not look for a way around it, name the folder you needed and ask the user. Contacts, conversations and the knowledge base belong to the workspace, not to a folder.
 
 ## Matching names
 
-Match on the end of the `path` first, case-insensitive: "client x" matches "Content › Client X". Then look at the boards of that folder.
+Match on the end of the `path` first, case-insensitive: "client x" matches "Acme › Marketing › Client X". Then look at the boards of that folder.
 
 - "Op het bord Launch" and two folders have a board "Launch": ask once ("In Client X or in Client Y?") and remember the answer for the conversation.
 - "In de map Client X, bord Launch": the folder narrows the board, so no question is needed.
@@ -20,14 +26,14 @@ Match on the end of the `path` first, case-insensitive: "client x" matches "Cont
 
 ## Creating a folder
 
-Create one only when the user names it ("maak een map voor Client Y") or the work clearly needs its own place (a new client or campaign that has no folder). Never create a folder for a single card or a one-off run: use the default folder or the folder the user is working in.
+Create one only when the user names it ("maak een map voor Client Y") or the work clearly needs its own place (a new client or campaign that has no folder). Never create a folder for a single card or a one-off run: use the folder the user is working in (the department folder, e.g. Marketing, when there is none).
 
 1. Check `gimc.canvas_list_folders` first; the folder may already exist under another parent.
 2. Ask once "standaardborden of vanaf nul?" (in the user's language), unless the user already said. Standaardborden = `seed_defaults: true`.
-3. The very first folder of a workspace is the default folder and always gets the five default boards; do not ask there.
-4. A subfolder: pass `parent_id`. A top-level folder next to the default folder: `parent_id: null`, but only when the user asks for that.
+3. The top folder, Marketing and Sales always exist; you never create, move or archive them.
+4. A subfolder: pass `parent_id` (Marketing, Sales or another folder). A folder next to Marketing and Sales: `parent_id: null`, but only when the user asks for that.
 
-A folder without boards (made "vanaf nul") stays that way on purpose: give it only the boards a run needs, with `gimc.canvas_create_board` and its `folder_id`. Seed the default boards there only when the user asks. Without asking, seed them only in a brand-new workspace that has no folders or boards yet.
+A folder without boards (made "vanaf nul") stays that way on purpose: give it only the boards a run needs, with `gimc.canvas_create_board` and its `folder_id`. Seed the default boards there only when the user asks. Without asking, seed them only in a brand-new workspace that has no boards yet (it already has its top folder, Marketing and Sales).
 
 ## The folder note
 
